@@ -1,0 +1,17 @@
+
+% !TeX program = xelatex
+\documentclass[11pt,a4paper]{article}
+\usepackage{mechanics-report}
+\newcommand{\spacer}{\par\vspace{5bp}}
+\newcommand{\Row}[1]{\multicolumn{1}{@{}l}{#1}}
+\newcommand{\compact}{\TableFont\renewcommand{\arraystretch}{1.03}\setlength{\tabcolsep}{2bp}}
+\newcommand{\caph}[2]{\TabCap{#1}{#2}}
+\newcommand{\carry}[2]{\MRcaption{表\,\thetable（续）}{#1}{Table~\thetable\ (continued)}{#2}\vspace{5bp}}
+\newcommand{\breakpage}{\par\clearpage}
+
+\begin{document}
+\input{methods}\input{more}\input{protocol}
+\input{tables}
+
+\input{refs}\input{sources}
+\end{document}

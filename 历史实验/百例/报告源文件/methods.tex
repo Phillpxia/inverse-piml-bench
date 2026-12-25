@@ -1,0 +1,65 @@
+
+\ReportTitle[矩阵求逆实验　每组一百例]{矩阵求逆算法的精度与计算时间比较}{Accuracy and Runtime of Matrix Inversion Methods}
+\section{算法、文献与基本公式}
+设 $A$ 为可逆矩阵，$B$ 为右端矩阵，$G=A^{-1}$，$X=GB$。带帽量为预测值，$p$ 为生成参数，$\theta$ 为学习参数。前二十项给出原实验的计算式。星号表示背景文献。源码与权重来源见第 5、7 节。
+\caph{学习方法及文献依据}{Learning methods and their sources}
+{\TableFont\setlength{\tabcolsep}{3bp}\renewcommand{\arraystretch}{1.07}
+\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}p{151bp}p{295bp}@{}}
+\toprule 算法名称与文献 & 计算思路与核心公式 \\ \midrule
+全连接神经网络直接求逆法 & 将矩阵展平，用两层全连接网络输出逆。局部网络另作尺度变换。\\
+{\en{[07]}} & $\displaystyle \operatorname{vec}(\hat G)=W_2\,\operatorname{ReLU}(W_1\operatorname{vec}(A)+b_1)+b_2$ \\[13bp]
+数字序列自回归变换器求逆法 & 将矩阵元素编码为数字词元，自回归预测符号、尾数和指数。\\
+{\en{[02, 03]}} & $\displaystyle P(y\mid A)=\prod_t P_\theta(y_t\mid A,y_{<t})$ \\[13bp]
+正弦神经网络共享基展开法 & 从参数预测共享基的系数。补测采用中心化的逆快照。\\
+{\en{[08]}} & $\displaystyle \hat G(p)=\bar G+\sum_j\phi_j(p) C_j,\qquad \hat x(p)=\sum_j\phi_j(p)y_j$ \\[13bp]
+本征正交分解核岭回归法 & 对训练快照作本征正交分解，用核岭回归预测基系数。\\
+{\en{[18, 08]}} & $\displaystyle \hat y(p)=\bar y+V Z^\top(K+\lambda I)^{-1}k(p)$ \\[13bp]
+置换等变矩阵乘积网络求逆法 & 组合矩阵通道乘积、转置及行列均值，共享逐元更新。\\
+{\en{[10\textsuperscript{*}]}} & $\displaystyle F_\theta(PAP^\top)=P F_\theta(A)P^\top,\quad P\ \text{为置换矩阵}$ \\[13bp]
+切比雪夫矩阵多项式学习法 & 用探针拟合多项式系数，在缩放后的正定矩阵上递推。\\
+{\en{[11\textsuperscript{*}]}} & $\displaystyle \hat X=s^{-1}\sum_{j=0}^{d}c_jT_j(2A/s-I)B,\quad s=\|A\|_\infty$ \\[13bp]
+哈尔小波多尺度逆算子学习法 & 由矩阵特征预测小波域稀疏耦合，再逆变换到物理空间。\\
+{\en{[14]}} & $\displaystyle \hat X=W^\top S_\theta(c)WB,\quad W^\top W=I$ \\[13bp]
+半可分逆矩阵增量学习法 & 学习杆单元的正增量，以双向累加构造半可分因子。\\
+{\en{[11\textsuperscript{*}]}} & $\displaystyle d_i=\exp(\theta_0+\theta_1\log c_i),\quad \hat G_{ij}=u_{\min(i,j)}v_{\max(i,j)}$ \\[13bp]
+傅里叶频域乘子学习法 & 由矩阵特征预测各频率的正偶乘子，逐频作用于载荷。\\
+{\en{[17\textsuperscript{*}]}} & $\displaystyle \hat X=\mathcal F^{-1}[\hat g_\theta\odot\mathcal F(B)]$ \\[13bp]
+多尺度图着色探测恢复法 & 固定矩阵，对小波基着色并分组探测，恢复稀疏块。\\
+{\en{[13]}} & $\displaystyle Y=WA^{-1}W^\top Z,\quad \hat S_{ij}=Y_{i,\mathrm{color}(j)}\ \text{（保留项）}$ \\[13bp]
+\bottomrule\end{tabular*}\par}
+\Note{核回归式中，$y$ 为展平的逆或解，$V$ 为正交基，$Z$ 为训练投影系数，$K$ 为核矩阵。图着色式中，$Z$ 为颜色指示矩阵。固定算子方法只测试同一矩阵的新载荷。}
+\breakpage
+\carry{学习方法及文献依据}{Learning methods and their sources}
+{\TableFont\setlength{\tabcolsep}{3bp}\renewcommand{\arraystretch}{1.07}
+\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}p{151bp}p{295bp}@{}}
+\toprule 算法名称与文献 & 计算思路与核心公式 \\ \midrule
+有理激活格林函数学习法 & 用有理激活网络学习固定矩阵的离散格林核。\\
+{\en{[15]}} & $\displaystyle \hat x_i=\sum_j g_\theta(x_i,x_j,\|x_i-x_j\|)\,b_j$ \\[16bp]
+能量梯度迭代求逆法 & 学习标量能量，复用历史状态，原实验推断执行五步负梯度。\\
+{\en{[04]}} & $\displaystyle G_{k+1}=G_k-\nabla_G E_\theta(A,G_k)$ \\[16bp]
+多级噪声能量扩散求逆法 & 以加噪目标训练条件能量，按十级噪声共更新四十步。\\
+{\en{[05]}} & $\displaystyle G_{k+1}=G_k-\tfrac12\nabla_G E_\theta(A,G_k,\sigma_k)$ \\[16bp]
+凸差能量迭代求逆法 & 以正二次项减去凸折线项，利用激活集合显式更新。\\
+{\en{[06]}} & $\displaystyle z_{k+1}=\rho^{-1}\{\xi+W^\top[\alpha\odot\mathbf 1_{Wz_k+b>0}]\},\quad \rho>0$ \\[16bp]
+矩阵条件编码逐列解码法 & 矩阵只编码一次，各载荷列共用同一个非线性解码器。\\
+{\en{[16\textsuperscript{*}]}} & $\displaystyle q=E_\theta(A),\qquad \hat x_j=D_\theta(q,b_j)$ \\[16bp]
+傅里叶神经算子解场预测法 & 局部卷积与截断频域卷积并行，逐层更新空间响应。\\
+{\en{[17]}} & $\displaystyle v_{\ell+1}=\sigma\{W_\ell v_\ell+\mathcal F^{-1}[R_\ell\mathcal F(v_\ell)]\}$ \\[16bp]
+分支主干深度算子网络法 & 分支编码材料和载荷，主干编码查询点，内积给出解值。\\
+{\en{[16]}} & $\displaystyle \hat x(\xi)=\sum_j b_{\theta j}(c,b)\,t_{\theta j}(\xi)$ \\[16bp]
+监督式内部形函数预测法 & 以真实形函数为标签，学习相对几何插值的位移修正。\\
+{\en{[42, 45]}} & $\displaystyle \hat H=H_0+F_\theta(c)Q,\qquad \min_\theta\mathbb E\,\|\hat H-H\|_F^2/\|H\|_F^2$ \\[16bp]
+最小势能形函数学习法 & 由材料分支和坐标主干预测形函数，以内部势能训练。\\
+{\en{[43, 45]}} & $\displaystyle \min_\theta\operatorname{tr}(\tfrac12\hat H^\top K_{ii}\hat H-\hat H^\top B),\quad B=-K_{ib}L$ \\[16bp]
+超采样编解码网络基函数预测法 & 在扩展材料块预测局部基，截取中心区域后作角点归一化。\\
+{\en{[44]}} & $\displaystyle \hat\Phi=\Phi T^{-1},\qquad T=\Phi[\text{角点自由度},:]$ \\[16bp]
+\bottomrule\end{tabular*}\par}
+
+\Note{$z$ 表示向量化的候选逆，$\alpha$ 非负。$K_{ii}$、$K_{ib}$ 分别表示内部刚度块和内外耦合块，$L$ 为边界插值矩阵，$H_0$ 为几何插值，$Q$ 为去除粗节点刚体方向的投影。角点归一化使用小型转置线性系统。}
+
+\spacer
+\subsubsection*{各方法的输出}
+\key{整逆。} 全连接网络、数字序列变换器、等变网络及三种能量模型直接预测逆矩阵。共享基、核回归和矩阵多项式能否输出整逆，取决于所训练的目标和输入。
+
+\spacer
+\key{指定右端与形函数。} 逐列解码本次取 $B=I$，检验所有列。傅里叶神经算子和分支主干网络原先预测指定载荷的响应。形函数满足 $K_{ii}H=-K_{ib}L$，其列数由粗自由度确定，仅凭该响应不能恢复任意载荷下的完整逆。

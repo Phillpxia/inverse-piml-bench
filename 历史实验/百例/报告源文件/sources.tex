@@ -1,0 +1,32 @@
+\breakpage
+\section{补充文献与原始实现}
+\subsection{新增方法的对应文献}
+{\western\fs{10.5}{15.2}\raggedright
+\newcommand{\entry}[3]{\noindent\hangindent=25bp\hangafter=1\makebox[25bp][l]{[#1]}\href{https://doi.org/#2}{#3}\par\vspace{8bp}}
+\entry{50}{10.1016/j.jcp.2024.113710}{X. Zhang, L. Jiang. Convolutional neural network based reduced order modeling for multiscale problems. Journal of Computational Physics, 524, 113710, 2025.}
+\entry{51}{10.1137/18M1203602}{Y. Fan et al. A multiscale neural network based on hierarchical matrices. Multiscale Modeling \& Simulation, 17(4), 2019.}
+\entry{52}{10.1137/15M1009603}{K. Smetana, A. T. Patera. Optimal local approximation spaces for component-based static condensation procedures. SIAM Journal on Scientific Computing, 38(5), 2016.}
+\entry{53}{10.1016/j.cma.2024.117334}{R. Patel, C. Safta, R. E. Jones. Equivariant graph convolutional neural networks for the representation of homogenized anisotropic microstructural mechanical response. Computer Methods in Applied Mechanics and Engineering, 432, 117334, 2024.}
+\entry{54}{10.1002/zamm.19330130111}{G. Schulz. Iterative Berechnung der reziproken Matrix. Zeitschrift für Angewandte Mathematik und Mechanik, 13, 57–59, 1933.}
+\entry{55}{10.1109/MSP.2020.3016905}{V. Monga, Y. Li, Y. C. Eldar. Algorithm unrolling: Interpretable, efficient deep learning for signal and image processing. IEEE Signal Processing Magazine, 38(2), 2021.}
+\entry{56}{10.1002/nme.4371}{D. Amsallem, M. J. Zahr, C. Farhat. Nonlinear model order reduction based on local reduced-order bases. International Journal for Numerical Methods in Engineering, 92, 2012.}
+}
+\Note{点击条目可访问出版页。直接学习凝聚刚度见文献[42]。文献[51]和[53]分别支持层次结构和力学等变性，文献[54]和[55]分别给出经典迭代和算法展开原理。}
+
+\subsection{可核对的源码与权重}
+\key{数字序列自回归变换器。} 文献[02, 03]的
+\href{https://github.com/facebookresearch/LAWT/tree/50bba0451c605b7112f914e827961300ad10b170}{\en{LAWT} 源码（版本 \en{50bba045}）}
+配套\href{https://dl.fbaipublicfiles.com/LAWT/inverse.tar.gz}{五阶求逆原权重}。保留作者编码器、解码器、词表生成和评分代码。只从检查点提取参数配置及两组网络权重，未改动张量。
+
+\spacer
+\key{三种能量模型。} 已核对
+\href{https://github.com/yilundu/irem_code_release/tree/d0de28d2dc08a255c5c387d207c155b820cd6a15}{[04] 能量最小化}、
+\href{https://github.com/yilundu/ired_code_release/tree/3d74b85fab7fcf5e28aaf15e9ed3bf51c1a1d545}{[05] 能量扩散}和
+\href{https://github.com/DanielTschernutter/DCAReasoner/tree/ee0be72b18688783996d55e87faa5e9ddbd1900a}{[06] 凸差迭代}的作者数据生成代码。三者均采用 $2MM^\top+\delta I$，元素 $M_{ij}\sim U[-1,1]$，常规与困难测试分别为 $\delta=0.5,0.1$。所查仓库未附能用于本次四档的求逆权重，旧版缩减网络的数值不纳入排名。
+
+\spacer
+\key{其他输出任务。} 文献
+\href{https://github.com/f-t-s/sparse_recovery_of_elliptic_solution_operators_from_matrix-vector_products}{[13]}、
+\href{https://github.com/NBoulle/greenlearning}{[15]}涉及固定算子恢复，
+\href{https://github.com/lululxvi/deeponet}{[16]}、
+\href{https://github.com/MatthieuDarcy/KernelsOperatorLearning}{[18]}涉及算子学习。原实验中的固定源、指定载荷、形函数及凝聚刚度结果只说明这些任务上的表现。

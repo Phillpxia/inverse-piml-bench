@@ -1,0 +1,37 @@
+﻿check,measured,max_allowed,status
+G8_Rod_0_ML_missing,0,0,ok
+G8_Rod_0_analytic_missing,0,0,ok
+G8_Rod_1_ML_missing,0,0,ok
+G8_Rod_1_analytic_missing,0,0,ok
+G8_Rod_2_ML_missing,0,0,ok
+G8_Rod_2_analytic_missing,0,0,ok
+G8_Rod_3_ML_missing,0,0,ok
+G8_Rod_3_analytic_missing,0,0,ok
+G9_Fourier_0_ML_missing,0,0,ok
+G9_Fourier_0_analytic_missing,0,0,ok
+G9_Fourier_1_ML_missing,0,0,ok
+G9_Fourier_1_analytic_missing,0,0,ok
+G9_Fourier_2_ML_missing,0,0,ok
+G9_Fourier_2_analytic_missing,0,0,ok
+G9_Fourier_3_ML_missing,0,0,ok
+G9_Fourier_3_analytic_missing,0,0,ok
+nonsymmetric,1.0101317958545586e-16,1e-12,ok
+D0 orthogonal,2.698150327499146e-16,1e-12,ok
+"(5, 5) corner_all",1.9663894405899555e-16,1e-12,ok
+"(5, 5) rigid",1.484411270432258e-16,1e-11,ok
+"(5, 5) rigid_null",1.0266207263338415e-15,1e-10,ok
+"(5, 5) condensation",7.422596758965683e-14,1e-10,ok
+"(5, 5) gradient",1.6781066273995447e-15,1e-10,ok
+"(5, 5, 5) corner_all",3.1014986072852936e-16,1e-12,ok
+"(5, 5, 5) rigid",3.0888865268515514e-16,1e-11,ok
+"(5, 5, 5) rigid_null",1.0766603668128909e-15,1e-10,ok
+"(5, 5, 5) condensation",4.339929357786335e-14,1e-10,ok
+"(5, 5, 5) gradient",1.0077719586581904e-15,1e-10,ok
+G8_Rod dense,8.217375714196765e-13,1e-09,ok
+G8_Rod via I,0.0,1e-11,ok
+G8_Rod linear,2.8633086030361053e-16,1e-11,ok
+G9_Fourier dense,4.570115776852383e-16,1e-09,ok
+G9_Fourier via I,1.2306412469198225e-16,1e-11,ok
+G9_Fourier linear,3.231446614645354e-16,1e-11,ok
+G5 permutation,2.0543389525984218e-15,1e-10,ok
+G4 reload,4.302155205968457e-08,1e-05,ok

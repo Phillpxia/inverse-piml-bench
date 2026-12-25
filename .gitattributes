@@ -1,0 +1,4 @@
+# Keep the exact bytes used by the validation checks, including on Windows.
+* -text
+*.pdf binary
+*.npz binary

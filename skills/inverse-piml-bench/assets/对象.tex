@@ -1,0 +1,15 @@
+\TabCap{五类算例的输入与输出}{Inputs and outputs of the five test cases}
+{\TableFont\setlength{\tabcolsep}{0bp}\renewcommand{\arraystretch}{1.12}
+\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}p{99bp}p{174bp}p{160bp}@{}}
+\toprule 类别 & 网络输入 & 学习对象\\\midrule
+随机矩阵 & $A=U\Sigma V^\top$ & $A^{-1}$\\[3bp]
+对称正定矩阵 & $A=U\Sigma U^\top$ & $A^{-1}$\\[3bp]
+对称正定稀疏矩阵 & 四节点四边形单元组装的 $K_{ii}$ & $K_{ii}^{-1}$\\[3bp]
+\en{PIML} 学习对象 & 内部块 $K_{ii}$ 和耦合块 $K_{ib}$ & $X=K_{ii}^{-1}K_{ib}$\\[3bp]
+超采样形函数\par\en{Guo et al. (2026)} & 扩展域弹性模量场 $E_{\mathrm{os}}$ \par 外边界沿各边作线性插值 &
+$\Phi=-R(K_{II}^{\mathrm{os}})^{-1}K_{IB}^{\mathrm{os}}L$\par
+$\widetilde{\Phi}=\Phi(C\Phi)^{-1}$\\
+\bottomrule\end{tabular*}\par}
+\Note{$U,V$ 为随机正交矩阵，奇异值从 1 到 0.01 按等比数列排列。两类稠密矩阵的条件数均为 100。}
+\Note{目标块网格依次为 $5\times5$、$9\times9$、$17\times17$、$33\times33$。平面应力，泊松比 0.3，单元弹性模量独立均匀取自 $[1,10]$。$i,b$ 为内部和边界自由度。第三类固定四边，第四类保留全部耦合列，取正号。}
+\Note{依据郭等的式（10）至（15），$I,B$ 为扩展域内部和边界自由度。$L$ 将外角点的 8 个位移插值到外边界。$R$ 截取目标块全部节点，$C$ 取目标块四角的 8 行。参考解满足 $C\widetilde{\Phi}=I_8$。每边按论文比例外扩 3、5、10、20 层。}

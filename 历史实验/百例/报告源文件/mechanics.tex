@@ -1,0 +1,37 @@
+\breakpage
+\subsection{二维力学专项}
+同一批二维材料场另测三种输出。内部形函数有 8 列，凝聚刚度为 $8\times8$，超采样基覆盖中心块全部节点。每组取 100 例，误差为每个输出相对参考值的弗罗贝尼乌斯范数误差的算术平均。时间包含模型推理或投影求解，不含有限元装配和评分。
+\spacer
+\caph{六种方法的目标量比较（时间单位为毫秒）}{Mechanical outputs on the same material fields. Time in milliseconds}
+{\TableFont\fs{8.6}{12.5}\renewcommand{\arraystretch}{1.19}\setlength{\tabcolsep}{0bp}
+\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}p{140bp}*{4}{>{\centering\arraybackslash}p{35.5bp}>{\centering\arraybackslash}p{42.6bp}}@{}}
+\toprule
+\multirow{2}{*}{方法名称} & \multicolumn{2}{c}{小型（32阶）}&\multicolumn{2}{c}{中小型（128阶）}&\multicolumn{2}{c}{中型（512阶）}&\multicolumn{2}{c}{大型（2048阶）}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+& 平均时间 & 平均误差 & 平均时间 & 平均误差 & 平均时间 & 平均误差 & 平均时间 & 平均误差\\
+\midrule
+\multicolumn{9}{@{}l}{\hei 内部形函数}\\
+{\fs{8.25}{11}界面特征模态与空间富集法} & {\western 0.240} & {\western 0.0454} & {\western 0.567} & {\western 0.0173} & {\western 3.79} & {\western 0.00694} & {\western 65.85} & {\western 0.00283} \\
+{\fs{8.25}{11}力学对称等变网络法} & {\western 0.358} & {\western 0.0327} & {\western 0.355} & {\western 0.0419} & {\western 0.384} & {\western 0.0472} & {\western 0.540} & {\western 0.0872} \\
+{\fs{8.25}{11}监督式内部形函数预测法} & {\western 0.212} & {\western 0.038} & {\western 0.209} & {\western 0.0514} & {\western 0.234} & {\western 0.0501} & {\western 0.306} & {\western 0.089} \\
+{\fs{8.25}{11}最小势能形函数学习法} & {\western 0.269} & {\western 0.0835} & {\western 0.275} & {\western 0.0715} & {\western 0.298} & {\western 0.0545} & {\western 0.371} & {\western 0.0918} \\
+\midrule
+\multicolumn{9}{@{}l}{\hei 凝聚刚度}\\
+{\fs{8.25}{11}凝聚刚度矩阵直接学习法} & {\western 0.563} & {\western 0.0342} & {\western 0.559} & {\western 0.0306} & {\western 0.588} & {\western 0.0237} & {\western 0.700} & {\western 0.0143} \\
+\midrule
+\multicolumn{9}{@{}l}{\hei 超采样基}\\
+{\fs{8.25}{11}超采样编解码网络基函数预测法} & {\western 2.47} & {\western 0.123} & {\western 2.52} & {\western 0.0793} & {\western 2.10} & {\western 0.054} & {\western 4.29} & {\western 0.0377} \\
+\bottomrule\end{tabular*}\par}
+\Note{只在同一输出内比较。三种神经形函数实现的输入是单元材料场，界面法的输入是已装配的内部刚度和 8 个等效载荷列。超采样模型另需扩展区域的材料场。}
+
+\spacer
+\key{界面法能准确预测部分载荷响应，完整逆仍有明显偏差。} 512 阶和 2048 阶时，界面法分别有 97 和 100 例形函数相对误差不超过 1\%。2048 阶时形函数平均误差为 0.283\%，对应凝聚刚度误差为 0.190\%。同批矩阵的完整逆平均误差为 3.89\%，两侧平均残差均为 14.94\%。
+
+\spacer
+\key{直接学习凝聚刚度。} 2048 阶时，网络平均用时 0.700 毫秒，刚度平均相对误差为 1.43\%，100 例中有 19 例达到 1\% 精度。该结果只涉及粗节点刚度。
+
+\spacer
+\key{超采样和形函数。} 2048 阶时，超采样基平均相对误差为 3.77\%，由其构造的局部刚度误差为 13.87\%。同阶下，引入力学对称性后，监督模型的形函数平均误差由 8.90\% 降至 8.72\%，但仍高于准入线。
+
+\subsubsection*{线性完备性核验}
+固定监督网络，分别约束刚体与仿射位移。四档共 400 例的两类约束残差均小于 $1.5\times10^{-16}$。将约束从刚体扩至仿射后，非均质材料形函数平均误差从 5.71\% 升至 8.67\%。均质仿射补丁试验通过，非均质内部解仍可能偏离仿射场。

@@ -1,0 +1,72 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{mechanics-report}[2026/12/20 Single-column mechanics reports]
+\RequirePackage{iftex}
+\RequireXeTeX
+\RequirePackage{fontspec,amsmath,unicode-math,graphicx,booktabs,array,multirow,fancyhdr}
+\RequirePackage[a4paper,left=25mm,right=25mm,top=25mm,bottom=24mm,headheight=15bp,headsep=8mm,footskip=11mm]{geometry}
+\RequirePackage[unicode,hidelinks,bookmarksnumbered=true]{hyperref}
+% 中文和西文分别选字。系统没有思源系列时可选用 TeX Live 的 Fandol 字体。
+\IfFontExistsTF{Noto Serif CJK SC}{\setmainfont{Noto Serif CJK SC}}{%
+  \IfFontExistsTF{Source Han Serif SC}{\setmainfont{Source Han Serif SC}}{%
+  \setmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]}}
+\IfFontExistsTF{SimHei}{\setsansfont{SimHei}}{%
+  \IfFontExistsTF{Noto Sans CJK SC}{\setsansfont{Noto Sans CJK SC}}{%
+  \IfFontExistsTF{Source Han Sans SC}{\setsansfont{Source Han Sans SC}}{%
+  \setsansfont{FandolHei-Regular.otf}}}}
+\IfFontExistsTF{Liberation Serif}{\newfontfamily\western{Liberation Serif}}{%
+  \IfFontExistsTF{Times New Roman}{\newfontfamily\western{Times New Roman}}{%
+  \newfontfamily\western{TeX Gyre Termes}}}
+\setmathfont{latinmodern-math.otf}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 0.65pt
+\newcommand{\fs}[2]{\fontsize{#1bp}{#2bp}\selectfont}
+\newcommand{\hei}{\sffamily\mdseries\upshape}
+\newcommand{\en}[1]{{\western #1}}
+
+\newcommand{\key}[1]{{\rmfamily\bfseries #1}}
+\newcommand{\NoteFont}{\normalfont\fs{8.5}{12}}
+\newcommand{\TableFont}{\normalfont\fs{9.5}{13}\renewcommand{\arraystretch}{1.22}}
+\newcommand{\ReportHead}{}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{{\normalfont\fs{9}{12}\ReportHead}}
+\fancyhead[R]{{\western\fs{10}{12}\thepage}}
+\renewcommand{\headrulewidth}{.45bp}
+\renewcommand{\footrulewidth}{0pt}
+% 第一个可选参数是短页眉。英文标题留空时不占位。
+\newcommand{\ReportTitle}[3][]{%
+  \def\ReportHead{#1}\ifx\ReportHead\@empty\def\ReportHead{#2}\fi
+  \hypersetup{pdftitle={#2}}%
+  {\centering\hei\fs{18}{25}#2\par}%
+  \if\relax\detokenize{#3}\relax\else
+  \vspace{3.5bp}{\centering\normalfont\western\fs{12.5}{16}#3\par}\fi\par}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}{12bp plus 1bp minus 1bp}{5bp}{\normalfont\hei\fs{13}{19}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}{8bp plus 1bp minus 1bp}{3.5bp}{\normalfont\hei\fs{11}{16}}}
+\renewcommand{\subsubsection}{\@startsection{subsubsection}{3}{\z@}{6bp}{3bp}{\normalfont\hei\fs{10.5}{16}}}
+\renewcommand{\@seccntformat}[1]{\csname the#1\endcsname\hspace{.72em}}
+\renewcommand{\thefootnote}{\alph{footnote}}
+\renewcommand{\footnoterule}{\kern-3bp\hrule\@width.25\textwidth\@height.45bp\kern4bp}
+\renewcommand{\@makefnmark}{\hbox{\@textsuperscript{\normalfont\western\fs{7.5}{9}\@thefnmark}}}
+\renewcommand{\@makefntext}[1]{\noindent\NoteFont\hangindent=1.25em\hangafter=1\makebox[1.25em][l]{\en{\@thefnmark}}#1}
+% 图题、表题及分图标注采用常规字重，标签放在题注命令后。
+\newcommand{\MRcaption}[4]{\par
+  {\centering\normalfont\mdseries\fs{9.5}{13}#1\quad #2\par}%
+  \if\relax\detokenize{#4}\relax\else
+    {\centering\normalfont\western\mdseries\fs{9}{12.5}#3\enspace #4\par}%
+  \fi}
+\newcommand{\FigCap}[2]{\par\vspace{4bp}\refstepcounter{figure}\MRcaption{图\,\thefigure}{#1}{Fig.\,\thefigure}{#2}}
+\newcommand{\TabCap}[2]{\par\refstepcounter{table}\MRcaption{表\,\thetable}{#1}{Table~\thetable}{#2}\vspace{5bp}}
+\newcommand{\SubCap}[2]{\par{\normalfont\fs{9}{12}\centering\en{#1}\enspace #2\par}}
+\newcommand{\Note}[1]{\par\vspace{4bp}{\NoteFont\raggedright\noindent 注\enspace #1\par}}
+\renewcommand{\normalsize}{\normalfont\fs{10.5}{17}%
+ \abovedisplayskip=7bp plus 1bp minus 2bp\belowdisplayskip=7bp plus 1bp minus 2bp
+ \abovedisplayshortskip=6bp plus 1bp minus 2bp\belowdisplayshortskip=6bp plus 1bp minus 2bp}
+\AtBeginDocument{%
+ \normalsize\setlength{\parindent}{2em}\setlength{\parskip}{0pt}%
+ \setlength{\skip\footins}{12bp plus 2bp minus 2bp}\setlength{\footnotesep}{10.5bp}%
+ \setlength{\intextsep}{9bp plus 1bp minus 2bp}\setlength{\textfloatsep}{10bp plus 2bp minus 2bp}%
+ \setlength{\heavyrulewidth}{.85bp}\setlength{\lightrulewidth}{.45bp}%
+ \setlength{\aboverulesep}{1.6bp}\setlength{\belowrulesep}{1.6bp}%
+ \raggedbottom\emergencystretch=2em\relpenalty=9000\binoppenalty=9000
+ \clubpenalty=6500\widowpenalty=6500\displaywidowpenalty=7000}
+\endinput
+

@@ -1,0 +1,35 @@
+\breakpage
+\carry{新增的七种方法与文献依据}{Seven additional methods and their sources}
+{\TableFont\setlength{\tabcolsep}{3bp}\renewcommand{\arraystretch}{1.10}
+\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}p{151bp}p{295bp}@{}}
+\toprule 算法名称与文献 & 计算思路与核心公式 \\ \midrule
+神经网络降阶基与伽辽金投影法 & 由参数预测解空间基 $V$，在子空间内求解并重构。\\
+{\en{[50]}} & $\displaystyle V=V_\theta(p),\qquad \hat X=V(V^\top A V)^{-1}V^\top B$ \\[13bp]
+凝聚刚度矩阵直接学习法 & 以静力凝聚得到的边界刚度为监督目标，直接预测低阶矩阵。\\
+{\en{[42]}} & $\displaystyle \hat K_c=F_\theta(p),\qquad K_c=K_{bb}-K_{bi}K_{ii}^{-1}K_{ib}$ \\[13bp]
+层次低秩逆矩阵网络法 & 分层表示逆矩阵，近场保留稠密块，远场学习低秩因子。\\
+{\en{[51\textsuperscript{*}, 13\textsuperscript{*}]}} & $\displaystyle \hat G_{IJ}=U_{IJ}(p)V_{IJ}(p)^\top,\quad \operatorname{rank}(\hat G_{IJ})\le r_{IJ}$ \\[13bp]
+界面特征模态与空间富集法 & 取传递算子 $T$ 的主导左奇异向量，以刚体迹富集界面空间。\\
+{\en{[52]}} & $\displaystyle TT^*\psi_j=\lambda_j\psi_j,\qquad V_\Gamma=[\psi_1,\ldots,\psi_r,W]$ \\[13bp]
+力学对称等变网络法 & 在对称变换下约束形函数的变换律，用群平均构造等变输出。\\
+{\en{[53\textsuperscript{*}, 45\textsuperscript{*}]}} & $\displaystyle \hat H(gp)=D_i(g)\,\hat H(p)\,D_b(g)^{-1}$ \\[13bp]
+牛顿舒尔茨展开网络求逆法 & 学习初值尺度与分层松弛参数。取 $\alpha_j=1$ 即经典迭代。\\
+{\en{[54\textsuperscript{*}, 55\textsuperscript{*}]}} & $\displaystyle G_{j+1}=G_j\big[(1+\alpha_j)I-\alpha_j A G_j\big]$ \\[13bp]
+本征正交分解与局部自适应基法 & 按矩阵特征聚类，对各簇解快照提取主模态，在线按参数选择局部基。\\
+{\en{[56]}} & $\displaystyle V_c=\operatorname{SVD}_r(Y_c)_{\rm left},\qquad \hat X=V_{c(p)}q$ \\
+\bottomrule\end{tabular*}\par}
+\Note{$I,J$ 在低秩式中为块索引。$W$ 为富集模式，$D_i,D_b$ 为内部及边界自由度的变换，$Y_c$ 为第 $c$ 簇的快照，$q$ 为降阶坐标。凝聚刚度式采用全部边界自由度。专项以 $L^\top K_cL$ 为目标。}
+
+\subsection{完整逆的比较范围}
+每次输入新矩阵，须输出全部 $n^2$ 个逆矩阵元素。形函数、边界刚度、局部基及指定载荷响应不参与排名。投影若仅保留 $r<n$ 个方向，重构逆的秩至多为 $r$，满足
+\begin{equation}
+\frac{\|I-A\hat G\|_F}{\sqrt n}\geq \sqrt{1-r/n}.
+\end{equation}
+因此，在本次最大阶数 2048 下，即使仅缺一个方向，残差下界也达到 $2.21\%$，已经超过准入线。分块低秩表示可以保持整体满秩，需另行验证。
+
+\subsection{传统对照}
+带主元上下三角分解法由 $PA=LU$ 回代求逆。对称正定矩阵另用平方根分解 $A=LL^\top$。杆件还用解析前后缀累加法，令 $d_j=1/k_j$，则
+\begin{equation}
+G_{ij}=\frac{\left(\sum_{a=1}^{\min(i,j)}d_a\right)
+\left(\sum_{b=\max(i,j)+1}^{n+1}d_b\right)}{\sum_{a=1}^{n+1}d_a}.
+\end{equation}

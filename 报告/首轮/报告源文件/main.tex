@@ -1,0 +1,80 @@
+% !TeX program = xelatex
+\documentclass[11pt,a4paper]{article}
+\usepackage{mechanics-report}
+\newif\ifblankform
+\ifdefined\makeblank\blankformtrue\else\blankformfalse\input{数据}\fi
+\newcommand{\blankrow}{\strut & & & & & & & & \\}
+\newcommand{\introblank}{\rule[-4bp]{0bp}{21bp}&\\}
+\newcommand{\scores}[3]{%
+\TabCap{#2}{#3}%
+{\TableFont\renewcommand{\arraystretch}{1.00}\setlength{\tabcolsep}{0bp}%
+\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}p{92bp}*{4}{>{\centering\arraybackslash}p{40.5bp}>{\centering\arraybackslash}p{47bp}}@{}}
+\toprule
+\multirow{2}{*}{方法名称} & \multicolumn{2}{c}{小型（32 阶）} & \multicolumn{2}{c}{中小型（128 阶）}&\multicolumn{2}{c}{中型（512 阶）}&\multicolumn{2}{c}{大型（2048 阶）}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+&平均时间&平均误差&平均时间&平均误差&平均时间&平均误差&平均时间&平均误差\\
+\midrule
+\ifblankform\blankrow\blankrow\else
+\csname row#1A\endcsname
+\csname row#1B\endcsname
+\fi
+\blankrow\blankrow
+\bottomrule\end{tabular*}\par}}
+\begin{document}
+\ReportTitle[矩阵求逆与有限元学习对象]{矩阵求逆与有限元学习对象的计算表现}{Matrix Inversion and Finite Element Learning Targets}
+\section{方法介绍}
+\TabCap{计算方法与文献依据}{Methods and references}
+{\TableFont\setlength{\tabcolsep}{0bp}\renewcommand{\arraystretch}{1.12}
+\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}p{99bp}p{344bp}@{}}
+\toprule 方法名称 & 基本思路与计算式\\\midrule
+\ifblankform
+\introblank\introblank\introblank\introblank
+\else
+传统直接法 & 逐个分解矩阵，求解 $AX=B$。求完整逆时取 $B=I$。\\[4bp]
+全连接神经网络\par\href{https://proceedings.mlr.press/v258/ji25a.html}{\en{Ji, Wu \& Xi (2025)}}&
+将输入展平，经两层全连接映射后恢复目标矩阵。输入与输出按训练集缩放。标准化后的映射为\par
+\(\hat y=W_2\max(0,W_1x+b_1)+b_2.\)\\[3bp]
+\fi
+\introblank
+\bottomrule
+\end{tabular*}\par}
+\ifblankform\else
+\Note{按作者\href{https://github.com/yizhidamiaomiao/Neural-based-General-Matrix-Inversion-Why-can-t-and-Where-can/tree/1151152f056b2b22ebd2ee56508eedbce778687b}{公开代码}调整输入、隐层和输出维数，每类每档独立训练。稀疏输入按固定位置提取结构非零项。}
+\fi
+\vspace{7bp}
+\TabCap{五类算例的输入与输出}{Inputs and outputs of the five test cases}
+{\TableFont\setlength{\tabcolsep}{0bp}\renewcommand{\arraystretch}{1.12}
+\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}p{99bp}p{174bp}p{160bp}@{}}
+\toprule 类别 & 网络输入 & 学习对象\\\midrule
+随机矩阵 & $A=U\Sigma V^\top$ & $A^{-1}$\\[3bp]
+对称正定矩阵 & $A=U\Sigma U^\top$ & $A^{-1}$\\[3bp]
+对称正定稀疏矩阵 & 四节点四边形单元组装的 $K_{ii}$ & $K_{ii}^{-1}$\\[3bp]
+\en{PIML} 学习对象 & 内部块 $K_{ii}$ 和耦合块 $K_{ib}$ & $X=K_{ii}^{-1}K_{ib}$\\[3bp]
+超采样形函数\par\en{Guo et al. (2026)} & 扩展域弹性模量场 $E_{\mathrm{os}}$ \par 外边界沿各边作线性插值 &
+$\Phi=-R(K_{II}^{\mathrm{os}})^{-1}K_{IB}^{\mathrm{os}}L$\par
+$\widetilde{\Phi}=\Phi(C\Phi)^{-1}$\\
+\bottomrule\end{tabular*}\par}
+\Note{$U,V$ 为随机正交矩阵，奇异值从 1 到 0.01 按等比数列排列。两类稠密矩阵的条件数均为 100。}
+\Note{目标块网格依次为 $5\times5$、$9\times9$、$17\times17$、$33\times33$。平面应力，泊松比 0.3，单元弹性模量独立均匀取自 $[1,10]$。$i,b$ 为内部和边界自由度。第三类固定四边，第四类保留全部耦合列，取正号。}
+\Note{依据郭等的式（10）至（15），$I,B$ 为扩展域内部和边界自由度。$L$ 将外角点的 8 个位移插值到外边界。$R$ 截取目标块全部节点，$C$ 取目标块四角的 8 行。参考解满足 $C\widetilde{\Phi}=I_8$。每边按论文比例外扩 3、5、10、20 层。}
+\section{总体表现}
+\scores{A}{五类算例等权平均}{Equally weighted means across the five test cases}
+\Note{每类每档 100 例，按同一输入配对测试。每档总体均值覆盖 500 例次。平均时间以毫秒计，平均误差为逐例相对误差 $\|\hat Y-Y\|_F/\|Y\|_F$ 的算术平均，以百分数计。各表均保留未达标样本。}
+\ifblankform\else
+\Note{每组至少 95 例相对误差不超过 1\% 才达标。前三类还要求同一例的左右单位阵相对残差均不超过 1\%。全连接神经网络在 20 组中有 \passcount{} 组达标。}
+\Note{双精度，\en{Intel Core i9-14900KF}，线程上限为 6。计时从输入就绪至输出完成，包含直接分解或网络前向及预处理，不含网格装配、模型加载和评分。超采样直接法含截取与角点归一化。}
+\fi
+\clearpage
+\section[分类表现]{分类表现\hfill{\NoteFont 时间单位为毫秒，误差单位为百分比}}
+\scores{B}{随机矩阵}{General random matrices}
+\vspace{6bp}
+\scores{C}{对称正定矩阵}{Symmetric positive definite matrices}
+\vspace{6bp}
+\scores{D}{对称正定稀疏矩阵（四节点四边形单元）}{Sparse positive definite matrices assembled from four-node quadrilaterals}
+\vspace{6bp}
+\scores{E}{\en{PIML} 学习对象 \(\,K_{ii}^{-1}K_{ib}\)}{Interior inverse times the full boundary coupling block}
+\Note{四档输出依次为 40、72、136、264 列。\ifblankform\else 32 阶时网络有 \smallpass{} 例误差不超过 1\%。\fi}
+\vspace{6bp}
+\scores{F}{超采样形函数 \(\,\widetilde{\Phi}\)}{Corner-normalized oversampled shape functions}
+\Note{表头阶数指目标块内部自由度数。扩展域内部阶数为 200、648、2592、10368。目标块形函数均为 8 列，分别有 72、200、648、2312 行。}
+\end{document}

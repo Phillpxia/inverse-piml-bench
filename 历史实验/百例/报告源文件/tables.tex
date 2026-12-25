@@ -1,0 +1,298 @@
+\breakpage
+\section{总体表现与排名}
+\key{各表均列出 27 种学习方法和 3 种传统对照。} 覆盖本表且达标者按加速比排名。专项表示已测组均达标但范围有限，未过表示至少一组精度未达标。无数据处说明原因。
+\spacer
+\caph{全部方法的总体表现（时间单位为毫秒）}{Overall performance of all 30 methods. Time in milliseconds}
+{\TableFont\fs{8.6}{12.5}\renewcommand{\arraystretch}{1.19}\setlength{\tabcolsep}{0bp}
+\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}p{140bp}*{4}{>{\centering\arraybackslash}p{35.5bp}>{\centering\arraybackslash}p{42.6bp}}@{}}
+\toprule
+\multirow{2}{*}{方法名称} & \multicolumn{2}{c}{小型（32阶）}&\multicolumn{2}{c}{中小型（128阶）}&\multicolumn{2}{c}{中型（512阶）}&\multicolumn{2}{c}{大型（2048阶）}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+& 平均时间 & 平均误差 & 平均时间 & 平均误差 & 平均时间 & 平均误差 & 平均时间 & 平均误差\\
+\midrule
+\makebox[20bp][l]{\western 1.}{\fs{8.25}{11}带主元上下三角分解法} & {\western\bfseries 0.196} & {\mbox{\fs{7.9}{11}$1.4\!\times\!10^{-15}$}} & {\western\bfseries 0.522} & {\mbox{\fs{7.9}{11}$3.5\!\times\!10^{-15}$}} & {\western\bfseries 3.15} & {\mbox{\fs{7.9}{11}$4.3\!\times\!10^{-14}$}} & {\western\bfseries 48.81} & {\mbox{\fs{7.9}{11}$3.7\!\times\!10^{-13}$}} \\
+\makebox[20bp][l]{\western 2.}{\fs{8.25}{11}牛顿舒尔茨展开网络求逆法} & {\western 0.739} & {\mbox{\fs{7.9}{11}$9.5\!\times\!10^{-13}$}} & {\western 1.45} & {\mbox{\fs{7.9}{11}$5.8\!\times\!10^{-13}$}} & {\western 19.51} & {\mbox{\fs{7.9}{11}$5.4\!\times\!10^{-13}$}} & {\western 971.6} & {\mbox{\fs{7.9}{11}$1.0\!\times\!10^{-12}$}} \\
+\midrule
+\makebox[20bp][l]{专项}{\fs{8.25}{11}平方根分解求逆法} & {\western 0.255} & {\mbox{\fs{7.9}{11}$3.1\!\times\!10^{-15}$}} & {\western 0.682} & {\mbox{\fs{7.9}{11}$1.9\!\times\!10^{-14}$}} & {\western 3.23} & {\mbox{\fs{7.9}{11}$1.6\!\times\!10^{-13}$}} & {\western 40.88} & {\mbox{\fs{7.9}{11}$1.3\!\times\!10^{-12}$}} \\
+\makebox[20bp][l]{专项}{\fs{8.25}{11}解析前后缀累加法} & {\western 0.211} & {\mbox{\fs{7.9}{11}$3.9\!\times\!10^{-15}$}} & {\western 0.247} & {\mbox{\fs{7.9}{11}$3.2\!\times\!10^{-14}$}} & {\western 0.330} & {\mbox{\fs{7.9}{11}$2.6\!\times\!10^{-13}$}} & {\western 0.640} & {\mbox{\fs{7.9}{11}$1.9\!\times\!10^{-12}$}} \\
+\makebox[20bp][l]{专项}{\fs{8.25}{11}半可分逆矩阵增量学习法} & {\western 0.252} & {\mbox{\fs{7.9}{11}$6.6\!\times\!10^{-13}$}} & {\western 0.286} & {\mbox{\fs{7.9}{11}$6.7\!\times\!10^{-13}$}} & {\western 0.387} & {\mbox{\fs{7.9}{11}$6.4\!\times\!10^{-13}$}} & {\western 0.693} & {\mbox{\fs{7.9}{11}$1.9\!\times\!10^{-12}$}} \\
+\midrule
+\makebox[20bp][l]{未过}{\fs{8.25}{11}切比雪夫矩阵多项式学习法} & {\western 0.665} & {\western 0.00146} & {\western 0.949} & {\western 0.282} & {\western 11.30} & {\western 0.391} & {\western 543.0} & {\western 0.401} \\
+\makebox[20bp][l]{未过}{\fs{8.25}{11}置换等变矩阵乘积网络求逆法} & {\western 1.09} & {\western 1.09} & {\western 1.57} & {\mbox{\fs{7.9}{11}$5.0\!\times\!10^{7}$}} & {\western 20.39} & {\mbox{\fs{7.9}{11}$2.7\!\times\!10^{17}$}} & {\western 459.1} & {\mbox{\fs{7.9}{11}$1.4\!\times\!10^{26}$}} \\
+\makebox[20bp][l]{未过}{\fs{8.25}{11}正弦神经网络共享基展开法} & {\western 0.273} & {\western 0.497} & {\western 0.285} & {\western 0.456} & {\western 0.320} & {\western 0.415} & {\western 1.20} & {\western 0.383} \\
+\makebox[20bp][l]{未过}{\fs{8.25}{11}本征正交分解核岭回归法} & {\western 0.237} & {\western 0.425} & {\western 0.244} & {\western 0.408} & {\western 0.276} & {\western 0.38} & {\western 1.16} & {\western 0.353} \\
+\makebox[20bp][l]{未过}{\fs{8.25}{11}哈尔小波多尺度逆算子学习法} & {\western 0.841} & {\western 0.516} & {\western 1.40} & {\western 0.528} & {\western 2.01} & {\western 0.56} & {\western 3.10} & {\western 0.588} \\
+\makebox[20bp][l]{未过}{\fs{8.25}{11}层次低秩逆矩阵网络法} & {\western 0.418} & {\western 0.468} & {\western 0.653} & {\western 0.421} & {\western 0.922} & {\western 0.389} & {\western 1.68} & {\western 0.373} \\
+\makebox[20bp][l]{未过}{\fs{8.25}{11}神经网络降阶基与伽辽金投影法} & {\western 0.491} & {\western 1.16} & {\western 0.503} & {\western 2.08} & {\western 0.639} & {\western 1.17} & {\western 1.46} & {\western 1.26} \\
+\makebox[20bp][l]{未过}{\fs{8.25}{11}本征正交分解与局部自适应基法} & {\western 0.405} & {\western 1.27} & {\western 0.435} & {\western 1.12} & {\western 0.555} & {\western 1.03} & {\western 1.34} & {\western 28.8} \\
+\makebox[20bp][l]{未过}{\fs{8.25}{11}傅里叶频域乘子学习法} & {\western 0.283} & {\western 0.694} & {\western 0.300} & {\western 0.723} & {\western 0.344} & {\western 0.764} & {\western 0.645} & {\western 0.897} \\
+\makebox[20bp][l]{未过}{\fs{8.25}{11}全连接神经网络直接求逆法} & {\western 0.266} & {\western 27.2} & — & — & — & — & — & — \\
+\makebox[20bp][l]{未过}{\fs{8.25}{11}矩阵条件编码逐列解码法} & {\western 0.251} & {\western 7.25} & — & — & — & — & — & — \\
+\makebox[20bp][l]{未过}{\fs{8.25}{11}界面特征模态与空间富集法} & {\western 0.231} & {\western 0.299} & {\western 0.557} & {\western 0.169} & {\western 4.26} & {\western 0.0808} & {\western 118.4} & {\western 0.0389} \\
+\midrule
+{\hei 其余方法} & \multicolumn{8}{l@{}}{\hei 适用范围与专项结果} \\
+\cmidrule{1-1}\cmidrule{2-9}
+数字序列自回归变换器求逆法 & \multicolumn{8}{l@{}}{作者原权重限定为五阶，另测 100 例，52 例通过三项检查。} \\
+多尺度图着色探测恢复法 & \multicolumn{8}{l@{}}{针对固定算子，未计入每个新矩阵的全部探测成本。} \\
+有理激活格林函数学习法 & \multicolumn{8}{l@{}}{既有格林核仅对训练时的固定矩阵有效。} \\
+能量梯度迭代求逆法 & \multicolumn{8}{l@{}}{核对了作者代码，未取得四档权重。旧模型仅支持二十阶。} \\
+多级噪声能量扩散求逆法 & \multicolumn{8}{l@{}}{未取得对应权重。旧二十阶模型简化了噪声计划。} \\
+凸差能量迭代求逆法 & \multicolumn{8}{l@{}}{作者算例为二十阶，未取得四档对应权重。} \\
+傅里叶神经算子解场预测法 & \multicolumn{8}{l@{}}{已有网络预测标量场响应，输入网格与本类不同。} \\
+分支主干深度算子网络法 & \multicolumn{8}{l@{}}{已有分支只接收原网格材料场及指定载荷。} \\
+监督式内部形函数预测法 & \multicolumn{8}{l@{}}{另测二维内部形函数，见力学专项。} \\
+最小势能形函数学习法 & \multicolumn{8}{l@{}}{另测二维内部形函数，见力学专项。} \\
+超采样编解码网络基函数预测法 & \multicolumn{8}{l@{}}{另测超采样基与对应刚度，见力学专项。} \\
+凝聚刚度矩阵直接学习法 & \multicolumn{8}{l@{}}{另测投影到粗节点的凝聚刚度，见力学专项。} \\
+力学对称等变网络法 & \multicolumn{8}{l@{}}{另测正方形对称群下的形函数，见力学专项。} \\
+\bottomrule\end{tabular*}\par}
+\Note{粗体为入围方法中该档最快时间。误差为相对值。平方根分解、切比雪夫和频域乘子仅测三种正定矩阵，解析累加和半可分仅测杆件，界面法仅测二维，全连接和逐列解码仅测 32 阶。横线表示无数据。}
+\spacer
+带主元上下三角分解法总体第一。牛顿舒尔茨展开网络求逆法在 16 个场景均达标，综合加速比为 0.178。新增八种整逆实现均未达到准入条件。
+\breakpage
+\section{分类型表现与排名}
+\subsection{随机矩阵合并表现}
+两种随机矩阵各占一半。综合加速比为 1 和 0.275 的两种方法均通过了 800 例。正定矩阵专用方法保留该子类的结果，列为专项。
+\spacer
+\caph{两类随机矩阵合并表现（时间单位为毫秒）}{Random matrices, both families. Time in milliseconds}
+{\TableFont\fs{8.6}{12.5}\renewcommand{\arraystretch}{1.19}\setlength{\tabcolsep}{0bp}
+\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}p{140bp}*{4}{>{\centering\arraybackslash}p{35.5bp}>{\centering\arraybackslash}p{42.6bp}}@{}}
+\toprule
+\multirow{2}{*}{方法名称} & \multicolumn{2}{c}{小型（32阶）}&\multicolumn{2}{c}{中小型（128阶）}&\multicolumn{2}{c}{中型（512阶）}&\multicolumn{2}{c}{大型（2048阶）}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+& 平均时间 & 平均误差 & 平均时间 & 平均误差 & 平均时间 & 平均误差 & 平均时间 & 平均误差\\
+\midrule
+\makebox[20bp][l]{\western 1.}{\fs{8.25}{11}带主元上下三角分解法} & {\western\bfseries 0.190} & {\mbox{\fs{7.9}{11}$3.6\!\times\!10^{-15}$}} & {\western\bfseries 0.522} & {\mbox{\fs{7.9}{11}$7.1\!\times\!10^{-15}$}} & {\western\bfseries 3.12} & {\mbox{\fs{7.9}{11}$1.4\!\times\!10^{-14}$}} & {\western\bfseries 48.86} & {\mbox{\fs{7.9}{11}$4.8\!\times\!10^{-14}$}} \\
+\makebox[20bp][l]{\western 2.}{\fs{8.25}{11}牛顿舒尔茨展开网络求逆法} & {\western 0.457} & {\mbox{\fs{7.9}{11}$2.8\!\times\!10^{-12}$}} & {\western 0.895} & {\mbox{\fs{7.9}{11}$1.7\!\times\!10^{-12}$}} & {\western 12.03} & {\mbox{\fs{7.9}{11}$1.4\!\times\!10^{-12}$}} & {\western 600.6} & {\mbox{\fs{7.9}{11}$1.3\!\times\!10^{-12}$}} \\
+\midrule
+\makebox[20bp][l]{专项}{\fs{8.25}{11}平方根分解求逆法} & {\western 0.253} & {\mbox{\fs{7.9}{11}$3.7\!\times\!10^{-15}$}} & {\western 0.693} & {\mbox{\fs{7.9}{11}$6.3\!\times\!10^{-15}$}} & {\western 3.22} & {\mbox{\fs{7.9}{11}$7.8\!\times\!10^{-15}$}} & {\western 40.78} & {\mbox{\fs{7.9}{11}$9.9\!\times\!10^{-15}$}} \\
+\makebox[20bp][l]{专项}{\fs{8.25}{11}切比雪夫矩阵多项式学习法} & {\western 0.656} & {\western 0.00149} & {\western 0.972} & {\western 0.0017} & {\western 11.24} & {\western 0.00211} & {\western 541.9} & {\western 0.00225} \\
+\midrule
+\makebox[20bp][l]{未过}{\fs{8.25}{11}置换等变矩阵乘积网络求逆法} & {\western 1.09} & {\western 0.952} & {\western 1.59} & {\mbox{\fs{7.9}{11}$7.0\!\times\!10^{6}$}} & {\western 20.31} & {\mbox{\fs{7.9}{11}$6.1\!\times\!10^{16}$}} & {\western 458.5} & {\mbox{\fs{7.9}{11}$3.6\!\times\!10^{25}$}} \\
+\makebox[20bp][l]{未过}{\fs{8.25}{11}正弦神经网络共享基展开法} & {\western 0.275} & {\western 1.01} & {\western 0.282} & {\western 0.99} & {\western 0.330} & {\western 0.976} & {\western 1.18} & {\western 0.973} \\
+\makebox[20bp][l]{未过}{\fs{8.25}{11}本征正交分解核岭回归法} & {\western 0.238} & {\western 0.911} & {\western 0.245} & {\western 0.907} & {\western 0.289} & {\western 0.905} & {\western 1.14} & {\western 0.905} \\
+\makebox[20bp][l]{未过}{\fs{8.25}{11}哈尔小波多尺度逆算子学习法} & {\western 0.850} & {\western 0.9} & {\western 1.42} & {\western 0.884} & {\western 2.04} & {\western 0.88} & {\western 2.96} & {\western 0.879} \\
+\makebox[20bp][l]{未过}{\fs{8.25}{11}层次低秩逆矩阵网络法} & {\western 0.422} & {\western 0.929} & {\western 0.651} & {\western 0.903} & {\western 0.924} & {\western 0.888} & {\western 1.65} & {\western 0.882} \\
+\makebox[20bp][l]{未过}{\fs{8.25}{11}神经网络降阶基与伽辽金投影法} & {\western 0.491} & {\western 2.46} & {\western 0.499} & {\western 5.23} & {\western 0.661} & {\western 2.31} & {\western 1.43} & {\western 2.46} \\
+\makebox[20bp][l]{未过}{\fs{8.25}{11}本征正交分解与局部自适应基法} & {\western 0.406} & {\western 2.75} & {\western 0.427} & {\western 2.27} & {\western 0.581} & {\western 1.84} & {\western 1.33} & {\western 85.1} \\
+\makebox[20bp][l]{未过}{\fs{8.25}{11}傅里叶频域乘子学习法} & {\western 0.287} & {\western 0.876} & {\western 0.300} & {\western 0.862} & {\western 0.336} & {\western 0.864} & {\western 0.635} & {\western 0.866} \\
+\makebox[20bp][l]{未过}{\fs{8.25}{11}全连接神经网络直接求逆法} & {\western 0.263} & {\western 1.34} & — & — & — & — & — & — \\
+\makebox[20bp][l]{未过}{\fs{8.25}{11}矩阵条件编码逐列解码法} & {\western 0.249} & {\western 0.993} & — & — & — & — & — & — \\
+\midrule
+{\hei 其余方法} & \multicolumn{8}{l@{}}{\hei 适用范围与专项结果} \\
+\cmidrule{1-1}\cmidrule{2-9}
+解析前后缀累加法 & \multicolumn{8}{l@{}}{仅适用两端固定的一维杆件三对角刚度矩阵。} \\
+半可分逆矩阵增量学习法 & \multicolumn{8}{l@{}}{仅适用两端固定的一维杆件，需逐单元刚度。} \\
+界面特征模态与空间富集法 & \multicolumn{8}{l@{}}{本次只为二维有限元构造界面，整逆和形函数分别计分。} \\
+数字序列自回归变换器求逆法 & \multicolumn{8}{l@{}}{作者原权重限定为五阶，另测 100 例，52 例通过三项检查。} \\
+多尺度图着色探测恢复法 & \multicolumn{8}{l@{}}{针对固定算子，未计入每个新矩阵的全部探测成本。} \\
+有理激活格林函数学习法 & \multicolumn{8}{l@{}}{既有格林核仅对训练时的固定矩阵有效。} \\
+能量梯度迭代求逆法 & \multicolumn{8}{l@{}}{核对了作者代码，未取得四档权重。旧模型仅支持二十阶。} \\
+多级噪声能量扩散求逆法 & \multicolumn{8}{l@{}}{未取得对应权重。旧二十阶模型简化了噪声计划。} \\
+凸差能量迭代求逆法 & \multicolumn{8}{l@{}}{作者算例为二十阶，未取得四档对应权重。} \\
+傅里叶神经算子解场预测法 & \multicolumn{8}{l@{}}{已有网络预测标量场响应，输入网格与本类不同。} \\
+分支主干深度算子网络法 & \multicolumn{8}{l@{}}{已有分支只接收原网格材料场及指定载荷。} \\
+监督式内部形函数预测法 & \multicolumn{8}{l@{}}{另测二维内部形函数，见力学专项。} \\
+最小势能形函数学习法 & \multicolumn{8}{l@{}}{另测二维内部形函数，见力学专项。} \\
+超采样编解码网络基函数预测法 & \multicolumn{8}{l@{}}{另测超采样基与对应刚度，见力学专项。} \\
+凝聚刚度矩阵直接学习法 & \multicolumn{8}{l@{}}{另测投影到粗节点的凝聚刚度，见力学专项。} \\
+力学对称等变网络法 & \multicolumn{8}{l@{}}{另测正方形对称群下的形函数，见力学专项。} \\
+\bottomrule\end{tabular*}\par}
+\Note{专项和频域乘子仅测对称正定子类。未过的方法在已测的随机矩阵上均无一例同时通过三项检查。}
+\breakpage
+\subsection{一般随机矩阵}
+\key{带主元上下三角分解法四档均最快。} 牛顿舒尔茨展开网络求逆法在每档均通过 100 例，综合加速比为 0.219。在 2048 阶下，两者平均用时分别为 48.99 和 739.1 毫秒。
+\spacer
+\caph{一般随机矩阵表现（时间单位为毫秒）}{General random matrices. Time in milliseconds}
+{\TableFont\fs{8.6}{12.5}\renewcommand{\arraystretch}{1.19}\setlength{\tabcolsep}{0bp}
+\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}p{140bp}*{4}{>{\centering\arraybackslash}p{35.5bp}>{\centering\arraybackslash}p{42.6bp}}@{}}
+\toprule
+\multirow{2}{*}{方法名称} & \multicolumn{2}{c}{小型（32阶）}&\multicolumn{2}{c}{中小型（128阶）}&\multicolumn{2}{c}{中型（512阶）}&\multicolumn{2}{c}{大型（2048阶）}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+& 平均时间 & 平均误差 & 平均时间 & 平均误差 & 平均时间 & 平均误差 & 平均时间 & 平均误差\\
+\midrule
+\makebox[20bp][l]{\western 1.}{\fs{8.25}{11}带主元上下三角分解法} & {\western\bfseries 0.189} & {\mbox{\fs{7.9}{11}$3.5\!\times\!10^{-15}$}} & {\western\bfseries 0.521} & {\mbox{\fs{7.9}{11}$7.8\!\times\!10^{-15}$}} & {\western\bfseries 3.14} & {\mbox{\fs{7.9}{11}$2.0\!\times\!10^{-14}$}} & {\western\bfseries 48.99} & {\mbox{\fs{7.9}{11}$8.8\!\times\!10^{-14}$}} \\
+\makebox[20bp][l]{\western 2.}{\fs{8.25}{11}牛顿舒尔茨展开网络求逆法} & {\western 0.549} & {\mbox{\fs{7.9}{11}$5.0\!\times\!10^{-12}$}} & {\western 1.09} & {\mbox{\fs{7.9}{11}$2.9\!\times\!10^{-12}$}} & {\western 14.79} & {\mbox{\fs{7.9}{11}$2.4\!\times\!10^{-12}$}} & {\western 739.1} & {\mbox{\fs{7.9}{11}$2.2\!\times\!10^{-12}$}} \\
+\midrule
+\makebox[20bp][l]{未过}{\fs{8.25}{11}置换等变矩阵乘积网络求逆法} & {\western 1.09} & {\western 1.01} & {\western 1.59} & {\mbox{\fs{7.9}{11}$5.4\!\times\!10^{6}$}} & {\western 20.39} & {\mbox{\fs{7.9}{11}$5.3\!\times\!10^{16}$}} & {\western 458.4} & {\mbox{\fs{7.9}{11}$3.1\!\times\!10^{25}$}} \\
+\makebox[20bp][l]{未过}{\fs{8.25}{11}正弦神经网络共享基展开法} & {\western 0.273} & {\western 1.14} & {\western 0.278} & {\western 1.12} & {\western 0.342} & {\western 1.11} & {\western 1.18} & {\western 1.11} \\
+\makebox[20bp][l]{未过}{\fs{8.25}{11}本征正交分解核岭回归法} & {\western 0.235} & {\western 1.03} & {\western 0.243} & {\western 1.03} & {\western 0.292} & {\western 1.03} & {\western 1.15} & {\western 1.03} \\
+\makebox[20bp][l]{未过}{\fs{8.25}{11}哈尔小波多尺度逆算子学习法} & {\western 0.855} & {\western 1.02} & {\western 1.41} & {\western 1.01} & {\western 2.02} & {\western 1} & {\western 2.94} & {\western 1} \\
+\makebox[20bp][l]{未过}{\fs{8.25}{11}层次低秩逆矩阵网络法} & {\western 0.427} & {\western 1.05} & {\western 0.646} & {\western 1.03} & {\western 0.923} & {\western 1.01} & {\western 1.65} & {\western 1} \\
+\makebox[20bp][l]{未过}{\fs{8.25}{11}神经网络降阶基与伽辽金投影法} & {\western 0.480} & {\western 3.95} & {\western 0.493} & {\western 9.48} & {\western 0.662} & {\western 3.62} & {\western 1.43} & {\western 3.93} \\
+\makebox[20bp][l]{未过}{\fs{8.25}{11}本征正交分解与局部自适应基法} & {\western 0.401} & {\western 4.53} & {\western 0.418} & {\western 3.57} & {\western 0.580} & {\western 2.69} & {\western 1.32} & {\mbox{\fs{7.9}{11}$1.7\!\times\!10^{2}$}} \\
+\makebox[20bp][l]{未过}{\fs{8.25}{11}全连接神经网络直接求逆法} & {\western 0.263} & {\western 1.77} & — & — & — & — & — & — \\
+\makebox[20bp][l]{未过}{\fs{8.25}{11}矩阵条件编码逐列解码法} & {\western 0.248} & {\western 1.02} & — & — & — & — & — & — \\
+\midrule
+{\hei 其余方法} & \multicolumn{8}{l@{}}{\hei 适用范围与专项结果} \\
+\cmidrule{1-1}\cmidrule{2-9}
+平方根分解求逆法 & \multicolumn{8}{l@{}}{仅适用对称正定矩阵，本类没有正定保证。} \\
+切比雪夫矩阵多项式学习法 & \multicolumn{8}{l@{}}{所用系数按正定谱区间训练，一般矩阵不满足该条件。} \\
+解析前后缀累加法 & \multicolumn{8}{l@{}}{仅适用两端固定的一维杆件三对角刚度矩阵。} \\
+半可分逆矩阵增量学习法 & \multicolumn{8}{l@{}}{仅适用两端固定的一维杆件，需逐单元刚度。} \\
+傅里叶频域乘子学习法 & \multicolumn{8}{l@{}}{正频域乘子限定在对称正定场景。} \\
+界面特征模态与空间富集法 & \multicolumn{8}{l@{}}{本次只为二维有限元构造界面，整逆和形函数分别计分。} \\
+数字序列自回归变换器求逆法 & \multicolumn{8}{l@{}}{作者原权重限定为五阶，另测 100 例，52 例通过三项检查。} \\
+多尺度图着色探测恢复法 & \multicolumn{8}{l@{}}{针对固定算子，未计入每个新矩阵的全部探测成本。} \\
+有理激活格林函数学习法 & \multicolumn{8}{l@{}}{既有格林核仅对训练时的固定矩阵有效。} \\
+能量梯度迭代求逆法 & \multicolumn{8}{l@{}}{核对了作者代码，未取得四档权重。旧模型仅支持二十阶。} \\
+多级噪声能量扩散求逆法 & \multicolumn{8}{l@{}}{未取得对应权重。旧二十阶模型简化了噪声计划。} \\
+凸差能量迭代求逆法 & \multicolumn{8}{l@{}}{作者算例为二十阶，未取得四档对应权重。} \\
+傅里叶神经算子解场预测法 & \multicolumn{8}{l@{}}{已有网络预测标量场响应，输入网格与本类不同。} \\
+分支主干深度算子网络法 & \multicolumn{8}{l@{}}{已有分支只接收原网格材料场及指定载荷。} \\
+监督式内部形函数预测法 & \multicolumn{8}{l@{}}{另测二维内部形函数，见力学专项。} \\
+最小势能形函数学习法 & \multicolumn{8}{l@{}}{另测二维内部形函数，见力学专项。} \\
+超采样编解码网络基函数预测法 & \multicolumn{8}{l@{}}{另测超采样基与对应刚度，见力学专项。} \\
+凝聚刚度矩阵直接学习法 & \multicolumn{8}{l@{}}{另测投影到粗节点的凝聚刚度，见力学专项。} \\
+力学对称等变网络法 & \multicolumn{8}{l@{}}{另测正方形对称群下的形函数，见力学专项。} \\
+\bottomrule\end{tabular*}\par}
+\Note{未过的方法均无一例通过。全连接与逐列解码沿用 32 阶二维材料权重，置换等变沿用 16 阶权重。非对称矩阵的投影系统可能接近奇异，所有大误差均保留。}
+\breakpage
+\subsection{随机对称正定矩阵}
+\key{平方根分解求逆法在 2048 阶最快。} 该档平均用时 40.78 毫秒，加速比为 1.19。前四种方法每组均通过 100 例。学习方法中，牛顿舒尔茨展开网络求逆法在四档均最快。
+\spacer
+\caph{随机对称正定矩阵表现（时间单位为毫秒）}{Random symmetric positive definite matrices. Time in milliseconds}
+{\TableFont\fs{8.6}{12.5}\renewcommand{\arraystretch}{1.19}\setlength{\tabcolsep}{0bp}
+\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}p{140bp}*{4}{>{\centering\arraybackslash}p{35.5bp}>{\centering\arraybackslash}p{42.6bp}}@{}}
+\toprule
+\multirow{2}{*}{方法名称} & \multicolumn{2}{c}{小型（32阶）}&\multicolumn{2}{c}{中小型（128阶）}&\multicolumn{2}{c}{中型（512阶）}&\multicolumn{2}{c}{大型（2048阶）}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+& 平均时间 & 平均误差 & 平均时间 & 平均误差 & 平均时间 & 平均误差 & 平均时间 & 平均误差\\
+\midrule
+\makebox[20bp][l]{\western 1.}{\fs{8.25}{11}带主元上下三角分解法} & {\western\bfseries 0.191} & {\mbox{\fs{7.9}{11}$3.6\!\times\!10^{-15}$}} & {\western\bfseries 0.524} & {\mbox{\fs{7.9}{11}$6.4\!\times\!10^{-15}$}} & {\western\bfseries 3.10} & {\mbox{\fs{7.9}{11}$8.7\!\times\!10^{-15}$}} & {\western 48.73} & {\mbox{\fs{7.9}{11}$8.1\!\times\!10^{-15}$}} \\
+\makebox[20bp][l]{\western 2.}{\fs{8.25}{11}平方根分解求逆法} & {\western 0.253} & {\mbox{\fs{7.9}{11}$3.7\!\times\!10^{-15}$}} & {\western 0.693} & {\mbox{\fs{7.9}{11}$6.3\!\times\!10^{-15}$}} & {\western 3.22} & {\mbox{\fs{7.9}{11}$7.8\!\times\!10^{-15}$}} & {\western\bfseries 40.78} & {\mbox{\fs{7.9}{11}$9.9\!\times\!10^{-15}$}} \\
+\makebox[20bp][l]{\western 3.}{\fs{8.25}{11}牛顿舒尔茨展开网络求逆法} & {\western 0.364} & {\mbox{\fs{7.9}{11}$6.9\!\times\!10^{-13}$}} & {\western 0.696} & {\mbox{\fs{7.9}{11}$4.7\!\times\!10^{-13}$}} & {\western 9.26} & {\mbox{\fs{7.9}{11}$4.1\!\times\!10^{-13}$}} & {\western 462.2} & {\mbox{\fs{7.9}{11}$3.9\!\times\!10^{-13}$}} \\
+\makebox[20bp][l]{\western 4.}{\fs{8.25}{11}切比雪夫矩阵多项式学习法} & {\western 0.656} & {\western 0.00149} & {\western 0.972} & {\western 0.0017} & {\western 11.24} & {\western 0.00211} & {\western 541.9} & {\western 0.00225} \\
+\midrule
+\makebox[20bp][l]{未过}{\fs{8.25}{11}置换等变矩阵乘积网络求逆法} & {\western 1.10} & {\western 0.894} & {\western 1.59} & {\mbox{\fs{7.9}{11}$8.7\!\times\!10^{6}$}} & {\western 20.23} & {\mbox{\fs{7.9}{11}$6.9\!\times\!10^{16}$}} & {\western 458.6} & {\mbox{\fs{7.9}{11}$4.1\!\times\!10^{25}$}} \\
+\makebox[20bp][l]{未过}{\fs{8.25}{11}正弦神经网络共享基展开法} & {\western 0.277} & {\western 0.874} & {\western 0.285} & {\western 0.855} & {\western 0.317} & {\western 0.844} & {\western 1.17} & {\western 0.839} \\
+\makebox[20bp][l]{未过}{\fs{8.25}{11}本征正交分解核岭回归法} & {\western 0.241} & {\western 0.79} & {\western 0.247} & {\western 0.784} & {\western 0.286} & {\western 0.78} & {\western 1.14} & {\western 0.78} \\
+\makebox[20bp][l]{未过}{\fs{8.25}{11}哈尔小波多尺度逆算子学习法} & {\western 0.845} & {\western 0.781} & {\western 1.44} & {\western 0.764} & {\western 2.05} & {\western 0.759} & {\western 2.97} & {\western 0.758} \\
+\makebox[20bp][l]{未过}{\fs{8.25}{11}傅里叶频域乘子学习法} & {\western 0.287} & {\western 0.876} & {\western 0.300} & {\western 0.862} & {\western 0.336} & {\western 0.864} & {\western 0.635} & {\western 0.866} \\
+\makebox[20bp][l]{未过}{\fs{8.25}{11}层次低秩逆矩阵网络法} & {\western 0.416} & {\western 0.806} & {\western 0.657} & {\western 0.78} & {\western 0.924} & {\western 0.766} & {\western 1.65} & {\western 0.761} \\
+\makebox[20bp][l]{未过}{\fs{8.25}{11}神经网络降阶基与伽辽金投影法} & {\western 0.502} & {\western 0.967} & {\western 0.505} & {\western 0.978} & {\western 0.660} & {\western 0.996} & {\western 1.43} & {\western 0.999} \\
+\makebox[20bp][l]{未过}{\fs{8.25}{11}本征正交分解与局部自适应基法} & {\western 0.410} & {\western 0.967} & {\western 0.435} & {\western 0.978} & {\western 0.581} & {\western 0.996} & {\western 1.33} & {\western 0.999} \\
+\makebox[20bp][l]{未过}{\fs{8.25}{11}全连接神经网络直接求逆法} & {\western 0.262} & {\western 0.912} & — & — & — & — & — & — \\
+\makebox[20bp][l]{未过}{\fs{8.25}{11}矩阵条件编码逐列解码法} & {\western 0.249} & {\western 0.965} & — & — & — & — & — & — \\
+\midrule
+{\hei 其余方法} & \multicolumn{8}{l@{}}{\hei 适用范围与专项结果} \\
+\cmidrule{1-1}\cmidrule{2-9}
+解析前后缀累加法 & \multicolumn{8}{l@{}}{仅适用两端固定的一维杆件三对角刚度矩阵。} \\
+半可分逆矩阵增量学习法 & \multicolumn{8}{l@{}}{仅适用两端固定的一维杆件，需逐单元刚度。} \\
+界面特征模态与空间富集法 & \multicolumn{8}{l@{}}{本次只为二维有限元构造界面，整逆和形函数分别计分。} \\
+数字序列自回归变换器求逆法 & \multicolumn{8}{l@{}}{作者原权重限定为五阶，另测 100 例，52 例通过三项检查。} \\
+多尺度图着色探测恢复法 & \multicolumn{8}{l@{}}{针对固定算子，未计入每个新矩阵的全部探测成本。} \\
+有理激活格林函数学习法 & \multicolumn{8}{l@{}}{既有格林核仅对训练时的固定矩阵有效。} \\
+能量梯度迭代求逆法 & \multicolumn{8}{l@{}}{核对了作者代码，未取得四档权重。旧模型仅支持二十阶。} \\
+多级噪声能量扩散求逆法 & \multicolumn{8}{l@{}}{未取得对应权重。旧二十阶模型简化了噪声计划。} \\
+凸差能量迭代求逆法 & \multicolumn{8}{l@{}}{作者算例为二十阶，未取得四档对应权重。} \\
+傅里叶神经算子解场预测法 & \multicolumn{8}{l@{}}{已有网络预测标量场响应，输入网格与本类不同。} \\
+分支主干深度算子网络法 & \multicolumn{8}{l@{}}{已有分支只接收原网格材料场及指定载荷。} \\
+监督式内部形函数预测法 & \multicolumn{8}{l@{}}{另测二维内部形函数，见力学专项。} \\
+最小势能形函数学习法 & \multicolumn{8}{l@{}}{另测二维内部形函数，见力学专项。} \\
+超采样编解码网络基函数预测法 & \multicolumn{8}{l@{}}{另测超采样基与对应刚度，见力学专项。} \\
+凝聚刚度矩阵直接学习法 & \multicolumn{8}{l@{}}{另测投影到粗节点的凝聚刚度，见力学专项。} \\
+力学对称等变网络法 & \multicolumn{8}{l@{}}{另测正方形对称群下的形函数，见力学专项。} \\
+\bottomrule\end{tabular*}\par}
+\Note{未过的方法均无一例通过。两种随机矩阵的条件数和谱值范围相同，正定组使用相同的左右正交因子。}
+\breakpage
+\subsection{一维杆件有限元矩阵}
+\key{解析前后缀累加法综合第一，半可分逆矩阵增量学习法第二。} 2048 阶时，后者相对带主元上下三角分解法加速 70.1 倍，仍比解析累加多用 8.2\% 的时间。
+\spacer
+\caph{一维杆件有限元矩阵表现（时间单位为毫秒）}{Fixed-end bar stiffness matrices. Time in milliseconds}
+{\TableFont\fs{8.6}{12.5}\renewcommand{\arraystretch}{1.19}\setlength{\tabcolsep}{0bp}
+\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}p{140bp}*{4}{>{\centering\arraybackslash}p{35.5bp}>{\centering\arraybackslash}p{42.6bp}}@{}}
+\toprule
+\multirow{2}{*}{方法名称} & \multicolumn{2}{c}{小型（32阶）}&\multicolumn{2}{c}{中小型（128阶）}&\multicolumn{2}{c}{中型（512阶）}&\multicolumn{2}{c}{大型（2048阶）}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+& 平均时间 & 平均误差 & 平均时间 & 平均误差 & 平均时间 & 平均误差 & 平均时间 & 平均误差\\
+\midrule
+\makebox[20bp][l]{\western 1.}{\fs{8.25}{11}解析前后缀累加法} & {\western 0.211} & {\mbox{\fs{7.9}{11}$3.9\!\times\!10^{-15}$}} & {\western\bfseries 0.247} & {\mbox{\fs{7.9}{11}$3.2\!\times\!10^{-14}$}} & {\western\bfseries 0.330} & {\mbox{\fs{7.9}{11}$2.6\!\times\!10^{-13}$}} & {\western\bfseries 0.640} & {\mbox{\fs{7.9}{11}$1.9\!\times\!10^{-12}$}} \\
+\makebox[20bp][l]{\western 2.}{\fs{8.25}{11}半可分逆矩阵增量学习法} & {\western 0.252} & {\mbox{\fs{7.9}{11}$6.6\!\times\!10^{-13}$}} & {\western 0.286} & {\mbox{\fs{7.9}{11}$6.7\!\times\!10^{-13}$}} & {\western 0.387} & {\mbox{\fs{7.9}{11}$6.4\!\times\!10^{-13}$}} & {\western 0.693} & {\mbox{\fs{7.9}{11}$1.9\!\times\!10^{-12}$}} \\
+\makebox[20bp][l]{\western 3.}{\fs{8.25}{11}带主元上下三角分解法} & {\western\bfseries 0.200} & {\mbox{\fs{7.9}{11}$3.6\!\times\!10^{-16}$}} & {\western 0.516} & {\mbox{\fs{7.9}{11}$2.8\!\times\!10^{-15}$}} & {\western 3.17} & {\mbox{\fs{7.9}{11}$1.1\!\times\!10^{-13}$}} & {\western 48.62} & {\mbox{\fs{7.9}{11}$1.1\!\times\!10^{-12}$}} \\
+\makebox[20bp][l]{\western 4.}{\fs{8.25}{11}平方根分解求逆法} & {\western 0.256} & {\mbox{\fs{7.9}{11}$5.6\!\times\!10^{-15}$}} & {\western 0.672} & {\mbox{\fs{7.9}{11}$4.5\!\times\!10^{-14}$}} & {\western 3.23} & {\mbox{\fs{7.9}{11}$3.9\!\times\!10^{-13}$}} & {\western 40.73} & {\mbox{\fs{7.9}{11}$3.1\!\times\!10^{-12}$}} \\
+\makebox[20bp][l]{\western 5.}{\fs{8.25}{11}牛顿舒尔茨展开网络求逆法} & {\western 1.03} & {\mbox{\fs{7.9}{11}$3.7\!\times\!10^{-15}$}} & {\western 2.07} & {\mbox{\fs{7.9}{11}$2.8\!\times\!10^{-14}$}} & {\western 27.87} & {\mbox{\fs{7.9}{11}$2.2\!\times\!10^{-13}$}} & {\western 1384} & {\mbox{\fs{7.9}{11}$1.8\!\times\!10^{-12}$}} \\
+\midrule
+\makebox[20bp][l]{未过}{\fs{8.25}{11}切比雪夫矩阵多项式学习法} & {\western 0.667} & {\western 0.00218} & {\western 0.952} & {\western 0.702} & {\western 11.30} & {\western 0.975} & {\western 540.8} & {\western 0.998} \\
+\makebox[20bp][l]{未过}{\fs{8.25}{11}置换等变矩阵乘积网络求逆法} & {\western 1.09} & {\western 1.02} & {\western 1.57} & {\mbox{\fs{7.9}{11}$9.8\!\times\!10^{5}$}} & {\western 20.38} & {\mbox{\fs{7.9}{11}$1.1\!\times\!10^{15}$}} & {\western 457.3} & {\mbox{\fs{7.9}{11}$1.4\!\times\!10^{23}$}} \\
+\makebox[20bp][l]{未过}{\fs{8.25}{11}正弦神经网络共享基展开法} & {\western 0.272} & {\western 0.256} & {\western 0.285} & {\western 0.124} & {\western 0.315} & {\western 0.0596} & {\western 1.19} & {\western 0.0302} \\
+\makebox[20bp][l]{未过}{\fs{8.25}{11}本征正交分解核岭回归法} & {\western 0.232} & {\western 0.158} & {\western 0.238} & {\western 0.0798} & {\western 0.269} & {\western 0.0441} & {\western 1.16} & {\western 0.0213} \\
+\makebox[20bp][l]{未过}{\fs{8.25}{11}哈尔小波多尺度逆算子学习法} & {\western 0.837} & {\western 0.234} & {\western 1.39} & {\western 0.145} & {\western 1.99} & {\western 0.121} & {\western 3.02} & {\western 0.112} \\
+\makebox[20bp][l]{未过}{\fs{8.25}{11}傅里叶频域乘子学习法} & {\western 0.282} & {\western 0.659} & {\western 0.296} & {\western 0.732} & {\western 0.341} & {\western 0.842} & {\western 0.640} & {\western 1.11} \\
+\makebox[20bp][l]{未过}{\fs{8.25}{11}层次低秩逆矩阵网络法} & {\western 0.416} & {\western 0.214} & {\western 0.649} & {\western 0.0961} & {\western 0.927} & {\western 0.0505} & {\western 1.66} & {\western 0.0253} \\
+\makebox[20bp][l]{未过}{\fs{8.25}{11}神经网络降阶基与伽辽金投影法} & {\western 0.498} & {\western 0.284} & {\western 0.500} & {\western 0.303} & {\western 0.613} & {\western 0.343} & {\western 1.45} & {\western 0.42} \\
+\makebox[20bp][l]{未过}{\fs{8.25}{11}本征正交分解与局部自适应基法} & {\western 0.410} & {\western 0.311} & {\western 0.425} & {\western 0.31} & {\western 0.529} & {\western 0.349} & {\western 1.33} & {\western 0.426} \\
+\makebox[20bp][l]{未过}{\fs{8.25}{11}全连接神经网络直接求逆法} & {\western 0.268} & {\western 62.5} & — & — & — & — & — & — \\
+\makebox[20bp][l]{未过}{\fs{8.25}{11}矩阵条件编码逐列解码法} & {\western 0.253} & {\western 8.84} & — & — & — & — & — & — \\
+\midrule
+{\hei 其余方法} & \multicolumn{8}{l@{}}{\hei 适用范围与专项结果} \\
+\cmidrule{1-1}\cmidrule{2-9}
+界面特征模态与空间富集法 & \multicolumn{8}{l@{}}{本次只为二维有限元构造界面，整逆和形函数分别计分。} \\
+数字序列自回归变换器求逆法 & \multicolumn{8}{l@{}}{作者原权重限定为五阶，另测 100 例，52 例通过三项检查。} \\
+多尺度图着色探测恢复法 & \multicolumn{8}{l@{}}{针对固定算子，未计入每个新矩阵的全部探测成本。} \\
+有理激活格林函数学习法 & \multicolumn{8}{l@{}}{既有格林核仅对训练时的固定矩阵有效。} \\
+能量梯度迭代求逆法 & \multicolumn{8}{l@{}}{核对了作者代码，未取得四档权重。旧模型仅支持二十阶。} \\
+多级噪声能量扩散求逆法 & \multicolumn{8}{l@{}}{未取得对应权重。旧二十阶模型简化了噪声计划。} \\
+凸差能量迭代求逆法 & \multicolumn{8}{l@{}}{作者算例为二十阶，未取得四档对应权重。} \\
+傅里叶神经算子解场预测法 & \multicolumn{8}{l@{}}{已有网络预测标量场响应，输入网格与本类不同。} \\
+分支主干深度算子网络法 & \multicolumn{8}{l@{}}{已有分支只接收原网格材料场及指定载荷。} \\
+监督式内部形函数预测法 & \multicolumn{8}{l@{}}{另测二维内部形函数，见力学专项。} \\
+最小势能形函数学习法 & \multicolumn{8}{l@{}}{另测二维内部形函数，见力学专项。} \\
+超采样编解码网络基函数预测法 & \multicolumn{8}{l@{}}{另测超采样基与对应刚度，见力学专项。} \\
+凝聚刚度矩阵直接学习法 & \multicolumn{8}{l@{}}{另测投影到粗节点的凝聚刚度，见力学专项。} \\
+力学对称等变网络法 & \multicolumn{8}{l@{}}{另测正方形对称群下的形函数，见力学专项。} \\
+\bottomrule\end{tabular*}\par}
+\Note{前五种方法每组通过 100 例。切比雪夫矩阵多项式学习法仅 32 阶通过 100 例。其余未过的方法在已测组均为 0 例通过。}
+\spacer
+增量模型的截距接近 0、指数接近 $-1$，学到的增量接近单元刚度倒数。同结构对照显示，半可分表示贡献了主要加速。
+\breakpage
+\subsection{二维非均质材料有限元矩阵}
+\key{切比雪夫矩阵多项式学习法在达标的学习方法中四档均最快。} 牛顿舒尔茨展开网络求逆法平均误差更小。前四种方法在每档均通过 100 例。
+\spacer
+\caph{二维非均质材料有限元矩阵表现（时间单位为毫秒）}{Heterogeneous plane-stress stiffness matrices. Time in milliseconds}
+{\TableFont\fs{8.6}{12.5}\renewcommand{\arraystretch}{1.19}\setlength{\tabcolsep}{0bp}
+\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}p{140bp}*{4}{>{\centering\arraybackslash}p{35.5bp}>{\centering\arraybackslash}p{42.6bp}}@{}}
+\toprule
+\multirow{2}{*}{方法名称} & \multicolumn{2}{c}{小型（32阶）}&\multicolumn{2}{c}{中小型（128阶）}&\multicolumn{2}{c}{中型（512阶）}&\multicolumn{2}{c}{大型（2048阶）}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+& 平均时间 & 平均误差 & 平均时间 & 平均误差 & 平均时间 & 平均误差 & 平均时间 & 平均误差\\
+\midrule
+\makebox[20bp][l]{\western 1.}{\fs{8.25}{11}带主元上下三角分解法} & {\western\bfseries 0.197} & {\mbox{\fs{7.9}{11}$2.3\!\times\!10^{-16}$}} & {\western\bfseries 0.528} & {\mbox{\fs{7.9}{11}$5.1\!\times\!10^{-16}$}} & {\western\bfseries 3.15} & {\mbox{\fs{7.9}{11}$1.5\!\times\!10^{-15}$}} & {\western 48.95} & {\mbox{\fs{7.9}{11}$3.5\!\times\!10^{-15}$}} \\
+\makebox[20bp][l]{\western 2.}{\fs{8.25}{11}平方根分解求逆法} & {\western 0.256} & {\mbox{\fs{7.9}{11}$3.2\!\times\!10^{-16}$}} & {\western 0.687} & {\mbox{\fs{7.9}{11}$5.9\!\times\!10^{-16}$}} & {\western 3.22} & {\mbox{\fs{7.9}{11}$1.4\!\times\!10^{-15}$}} & {\western\bfseries 41.08} & {\mbox{\fs{7.9}{11}$3.0\!\times\!10^{-15}$}} \\
+\makebox[20bp][l]{\western 3.}{\fs{8.25}{11}切比雪夫矩阵多项式学习法} & {\western 0.668} & {\mbox{\fs{7.9}{11}$7.4\!\times\!10^{-4}$}} & {\western 0.935} & {\mbox{\fs{7.9}{11}$9.3\!\times\!10^{-4}$}} & {\western 11.33} & {\western 0.00123} & {\western 545.7} & {\western 0.00264} \\
+\makebox[20bp][l]{\western 4.}{\fs{8.25}{11}牛顿舒尔茨展开网络求逆法} & {\western 0.727} & {\mbox{\fs{7.9}{11}$4.1\!\times\!10^{-16}$}} & {\western 1.40} & {\mbox{\fs{7.9}{11}$6.1\!\times\!10^{-16}$}} & {\western 18.65} & {\mbox{\fs{7.9}{11}$8.8\!\times\!10^{-16}$}} & {\western 930.3} & {\mbox{\fs{7.9}{11}$1.7\!\times\!10^{-15}$}} \\
+\midrule
+\makebox[20bp][l]{未过}{\fs{8.25}{11}置换等变矩阵乘积网络求逆法} & {\western 1.09} & {\western 1.31} & {\western 1.55} & {\mbox{\fs{7.9}{11}$1.4\!\times\!10^{8}$}} & {\western 20.49} & {\mbox{\fs{7.9}{11}$7.4\!\times\!10^{17}$}} & {\western 461.7} & {\mbox{\fs{7.9}{11}$4.0\!\times\!10^{26}$}} \\
+\makebox[20bp][l]{未过}{\fs{8.25}{11}正弦神经网络共享基展开法} & {\western 0.272} & {\western 0.229} & {\western 0.288} & {\western 0.253} & {\western 0.315} & {\western 0.208} & {\western 1.23} & {\western 0.147} \\
+\makebox[20bp][l]{未过}{\fs{8.25}{11}本征正交分解核岭回归法} & {\western 0.242} & {\western 0.205} & {\western 0.250} & {\western 0.238} & {\western 0.271} & {\western 0.191} & {\western 1.19} & {\western 0.133} \\
+\makebox[20bp][l]{未过}{\fs{8.25}{11}哈尔小波多尺度逆算子学习法} & {\western 0.837} & {\western 0.412} & {\western 1.40} & {\western 0.556} & {\western 1.99} & {\western 0.678} & {\western 3.34} & {\western 0.771} \\
+\makebox[20bp][l]{未过}{\fs{8.25}{11}傅里叶频域乘子学习法} & {\western 0.281} & {\western 0.637} & {\western 0.303} & {\western 0.645} & {\western 0.350} & {\western 0.634} & {\western 0.654} & {\western 0.701} \\
+\makebox[20bp][l]{未过}{\fs{8.25}{11}层次低秩逆矩阵网络法} & {\western 0.416} & {\western 0.262} & {\western 0.659} & {\western 0.264} & {\western 0.917} & {\western 0.229} & {\western 1.73} & {\western 0.212} \\
+\makebox[20bp][l]{未过}{\fs{8.25}{11}神经网络降阶基与伽辽金投影法} & {\western 0.485} & {\western 0.736} & {\western 0.512} & {\western 0.721} & {\western 0.642} & {\western 0.85} & {\western 1.50} & {\western 0.896} \\
+\makebox[20bp][l]{未过}{\fs{8.25}{11}本征正交分解与局部自适应基法} & {\western 0.398} & {\western 0.746} & {\western 0.454} & {\western 0.77} & {\western 0.556} & {\western 0.888} & {\western 1.37} & {\western 0.908} \\
+\makebox[20bp][l]{未过}{\fs{8.25}{11}界面特征模态与空间富集法} & {\western 0.231} & {\western 0.299} & {\western 0.557} & {\western 0.169} & {\western 4.26} & {\western 0.0808} & {\western 118.4} & {\western 0.0389} \\
+\makebox[20bp][l]{未过}{\fs{8.25}{11}全连接神经网络直接求逆法} & {\western 0.269} & {\western 17.7} & — & — & — & — & — & — \\
+\makebox[20bp][l]{未过}{\fs{8.25}{11}矩阵条件编码逐列解码法} & {\western 0.251} & {\western 11.9} & — & — & — & — & — & — \\
+\midrule
+{\hei 其余方法} & \multicolumn{8}{l@{}}{\hei 适用范围与专项结果} \\
+\cmidrule{1-1}\cmidrule{2-9}
+解析前后缀累加法 & \multicolumn{8}{l@{}}{仅适用两端固定的一维杆件三对角刚度矩阵。} \\
+半可分逆矩阵增量学习法 & \multicolumn{8}{l@{}}{仅适用两端固定的一维杆件，需逐单元刚度。} \\
+数字序列自回归变换器求逆法 & \multicolumn{8}{l@{}}{作者原权重限定为五阶，另测 100 例，52 例通过三项检查。} \\
+多尺度图着色探测恢复法 & \multicolumn{8}{l@{}}{针对固定算子，未计入每个新矩阵的全部探测成本。} \\
+有理激活格林函数学习法 & \multicolumn{8}{l@{}}{既有格林核仅对训练时的固定矩阵有效。} \\
+能量梯度迭代求逆法 & \multicolumn{8}{l@{}}{核对了作者代码，未取得四档权重。旧模型仅支持二十阶。} \\
+多级噪声能量扩散求逆法 & \multicolumn{8}{l@{}}{未取得对应权重。旧二十阶模型简化了噪声计划。} \\
+凸差能量迭代求逆法 & \multicolumn{8}{l@{}}{作者算例为二十阶，未取得四档对应权重。} \\
+傅里叶神经算子解场预测法 & \multicolumn{8}{l@{}}{已有网络预测标量场响应，输入网格与本类不同。} \\
+分支主干深度算子网络法 & \multicolumn{8}{l@{}}{已有分支只接收原网格材料场及指定载荷。} \\
+监督式内部形函数预测法 & \multicolumn{8}{l@{}}{另测二维内部形函数，见力学专项。} \\
+最小势能形函数学习法 & \multicolumn{8}{l@{}}{另测二维内部形函数，见力学专项。} \\
+超采样编解码网络基函数预测法 & \multicolumn{8}{l@{}}{另测超采样基与对应刚度，见力学专项。} \\
+凝聚刚度矩阵直接学习法 & \multicolumn{8}{l@{}}{另测投影到粗节点的凝聚刚度，见力学专项。} \\
+力学对称等变网络法 & \multicolumn{8}{l@{}}{另测正方形对称群下的形函数，见力学专项。} \\
+\bottomrule\end{tabular*}\par}
+\Note{未过的方法在已测组均为 0 例通过。全连接与逐列解码原训练材料模量为 0.01 至 1，此次为 1 至 10。界面法本表输出完整逆，形函数结果另见表 8。}
+\spacer
+2048 阶时，切比雪夫矩阵多项式学习法平均相对误差为 0.264\%，两侧残差最大值均低于 0.070\%。其用时为平方根分解求逆法的 13.3 倍。
+\input{mechanics}\input{audit}\input{details}

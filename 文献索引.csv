@@ -1,0 +1,60 @@
+﻿编号,类别,年份,作者,题名或完整引文,来源,原文,关联算法
+01,直接求逆,2005,Zhang & Ge,Design and Analysis of a General Recurrent Neural Network Model for Time-Varying Matrix Inversion,IEEE TNN,https://mural.maynoothuniversity.ie/id/eprint/2278/1/YZ_TNN-matrix-inversion-05.pdf,
+02,直接求逆,2022,Charton,Linear algebra with transformers,TMLR,https://arxiv.org/abs/2112.01898,数字序列自回归变换器求逆法
+03,直接求逆,2022,Charton,What is my math transformer doing? – Three results on interpretability and generalization,arXiv 版本,https://arxiv.org/abs/2211.00170,数字序列自回归变换器求逆法
+04,直接求逆,2022,Du 等,Learning Iterative Reasoning through Energy Minimization,ICML,https://proceedings.mlr.press/v162/du22d/du22d.pdf,能量梯度迭代求逆法
+05,直接求逆,2024,Du 等,Learning Iterative Reasoning through Energy Diffusion,ICML,https://energy-based-model.github.io/ired/ired.pdf,多级噪声能量扩散求逆法
+06,直接求逆,2025,Tschernutter 等,A Difference-of-Convex Functions Approach to Energy-Based Iterative Reasoning,NeurIPS,https://proceedings.neurips.cc/paper_files/paper/2025/file/2842e92ac08a1e05aad9a90ff5255751-Paper-Conference.pdf,凸差能量迭代求逆法
+07,直接求逆,2025,"Ji, Wu & Xi","Rethinking Neural-based Matrix Inversion: Why can’t, and Where can",AISTATS,https://arxiv.org/abs/2506.00642,全连接神经网络
+08,参数化整逆,2025,Wang 等,NeuMatC: A General Neural Framework for Fast Parametric Matrix Operation,arXiv 预印本,https://arxiv.org/abs/2511.22934,正弦神经网络共享基展开法、本征正交分解核岭回归法
+09,逼近理论,2022,Kutyniok 等,A Theoretical Analysis of Deep Neural Networks and Parametric PDEs,Constructive Approximation,https://arxiv.org/abs/1904.00377,
+10,逼近理论,2025,Romera & Bárcena-Petisco,A theoretical analysis on the resolution of parametric PDEs via Neural Networks designed with Strassen algorithm,arXiv 版本,https://arxiv.org/abs/2501.06539,置换等变矩阵乘积网络求逆法
+11,逼近理论,2026,"Dörich, Maier & Ullmer",Complexity bounds on neural networks for the solution of structured linear systems of equations,arXiv 版本,https://arxiv.org/abs/2603.19043,切比雪夫矩阵多项式学习法、半可分逆矩阵增量学习法
+12,非神经方法,2016,Zahm & Nouy,Interpolation of Inverse Operators for Preconditioning Parameter-Dependent Equations,SIAM J. Sci. Comput.,https://arxiv.org/abs/1504.07903,
+13,非神经方法,2024,Schäfer & Owhadi,Sparse Recovery of Elliptic Solvers from Matrix-Vector Products,SIAM J. Sci. Comput.,https://arxiv.org/abs/2110.05351,多尺度图着色探测恢复法、层次低秩逆矩阵网络法
+14,压缩逆算子,2020,"Feliu-Fabà, Fan & Ying",Meta-learning pseudo-differential operators with deep neural networks,J. Comput. Phys.,https://web.stanford.edu/~lexing/meta.pdf,哈尔小波多尺度逆算子学习法
+15,压缩逆算子,2022,"Boullé, Earls & Townsend",Data-driven discovery of Green’s functions with human-understandable deep learning,Scientific Reports,https://pmc.ncbi.nlm.nih.gov/articles/PMC8940897/,有理激活格林函数学习法
+16,解算子,2021,Lu 等,Learning nonlinear operators via DeepONet based on the universal approximation theorem of operators,Nature Machine Intelligence,https://www.nature.com/articles/s42256-021-00302-5,矩阵条件编码逐列解码法、分支主干深度算子网络法
+17,解算子,2021,Li 等,Fourier Neural Operator for Parametric Partial Differential Equations,ICLR,https://arxiv.org/abs/2010.08895,傅里叶频域乘子学习法、傅里叶神经算子解场预测法
+18,非神经方法,2024,Batlle 等,Kernel Methods are Competitive for Operator Learning,J. Comput. Phys.,https://arxiv.org/abs/2304.13202,本征正交分解核岭回归法
+19,解算子,2025,Liu 等,Towards Learning High-Precision Least Squares Algorithms with Sequence Models,ICLR,https://proceedings.iclr.cc/paper_files/paper/2025/file/11662b256280f35f885a341833a37b32-Paper-Conference.pdf,
+20,解算子,2026,"Potapczynski, Ali & Wilson",Understanding and Relaxing the Limitations of Transformers for Linear Algebra,ICLR,https://proceedings.iclr.cc/paper_files/paper/2026/file/94f7c80260eea8d52a5c0ec7b1637c04-Paper-Conference.pdf,
+21,多重网格,2020,Luz 等,Learning Algebraic Multigrid Using Graph Neural Networks,ICML,https://arxiv.org/abs/2003.05744,
+22,混合迭代,2024,Zhang 等,Blending neural operators and relaxation methods in PDE numerical solvers,Nature Machine Intelligence,https://arxiv.org/abs/2208.13273,
+23,混合迭代,2023,Kahana 等,On the Geometry Transferability of the Hybrid Iterative Numerical Solver for Differential Equations,Computational Mechanics，在线,https://arxiv.org/abs/2210.17392,
+24,混合迭代,2023,Kaneda 等,A Deep Conjugate Direction Method for Iteratively Solving Linear Systems,ICML,https://proceedings.mlr.press/v202/kaneda23a/kaneda23a.pdf,
+25,多重网格,2023,Azulay & Treister,Multigrid-augmented deep learning preconditioners for the Helmholtz equation,SIAM J. Sci. Comput.,https://arxiv.org/abs/2203.11025,
+26,因子预条件,2023,Li 等,Learning Preconditioners for Conjugate Gradient PDE Solvers,ICML,https://proceedings.mlr.press/v202/li23e/li23e.pdf,
+27,因子预条件,2024,Häusner 等,Neural incomplete factorization: learning preconditioners for the conjugate gradient method,TMLR,https://arxiv.org/abs/2305.16368,
+28,因子预条件,2024,Trifonov 等,Learning from Linear Algebra: A Graph Neural Network Approach to Preconditioner Design for Conjugate Gradient Solvers,arXiv 版本,https://arxiv.org/abs/2405.15557,
+29,稀疏近似逆,2025,Yang 等,Learning Sparse Approximate Inverse Preconditioners for Conjugate Gradient Solvers on GPUs,NeurIPS,https://arxiv.org/abs/2510.27517,
+30,图网络预条件,2025,Chen,Graph Neural Preconditioners for Iterative Solutions of Sparse Linear Systems,ICLR,https://jiechenjiechen.github.io/pub/GNP.pdf,
+31,图网络预条件,2026,"Zhang, Li & Saad",Graph Neural Multilevel Preconditioners for Iterative Solvers,KDD,https://arxiv.org/abs/2607.28456,
+32,局限分析,2026,Trifonov 等,Message-Passing GNNs Fail to Approximate Sparse Triangular Factorizations,TMLR,https://arxiv.org/abs/2502.01397,
+33,隐式逆作用,2024,Lan 等,A Neural-Preconditioned Poisson Solver for Mixed Dirichlet and Neumann Boundary Conditions,ICML,https://proceedings.mlr.press/v235/lan24a.html,
+34,隐式逆作用,2025,Li 等,Neural Preconditioning Operator for Efficient PDE Solves,arXiv 版本,https://arxiv.org/abs/2502.01337,
+35,压缩逆算子,2026,Osborne 等,A Neural Hierarchical-Matrix Preconditioner for Real-Time GPU Solves,SIGGRAPH Asia Posters,https://osbo.dev/research/htp/,
+36,混合迭代,2026,Liao 等,G-RANS: Generalizable Residual-Aware Neural Solvers for Sparse Systems,ICML,https://proceedings.mlr.press/v306/liao26a.html,
+37,局限分析,2026,Wu 等,Are Deep Learning Based Hybrid PDE Solvers Reliable? Why Training Paradigms and Update Strategies Matter,arXiv v1,https://arxiv.org/html/2602.06842v1,
+38,界面逆作用,2026,"Xu, Li & Xi",Neural Approximate Inverse Preconditioners,arXiv v3，首发 2025,https://arxiv.org/abs/2510.13034,
+39,多重网格,2026,Melchers 等,Two-level preconditioning with Matrix-free NGOs,arXiv 预印本,https://arxiv.org/abs/2612.13032,
+40,局部逆作用,2026,Gong 等,Neural Subdomain Solvers for Schwarz Methods: A Study of Generalization and Convergence,arXiv 预印本,https://arxiv.org/abs/2612.35305,
+41,隐式逆作用,2024,S. Li 等,Neural Green’s Function Accelerated Iterative Methods for Solving Indefinite Boundary Value Problems,arXiv v1,https://arxiv.org/html/2410.06919v1,
+42,凝聚与局部基,2023,M. Huang 等,A Problem-Independent Machine Learning (PIML) enhanced substructure-based approach for large-scale structural analysis and topology optimization of linear elastic structures,Extreme Mechanics Letters,https://doi.org/10.1016/j.eml.2023.102041,监督式内部形函数预测法、凝聚刚度矩阵直接学习法
+43,凝聚与局部基,2024,M. Huang 等,A mechanics-based data-free Problem Independent Machine Learning (PIML) model for large-scale structural analysis and design optimization,J. Mech. Phys. Solids,https://doi.org/10.1016/j.jmps.2024.105893,最小势能形函数学习法
+44,凝聚与局部基,2026,Y. Guo 等,PIML-OFEM: A New Large-Scale Structural Analysis Method Based on Problem-Independent Machine Learning and Overlapping Finite Element Technique,arXiv 预印本,https://arxiv.org/abs/2607.22019,全连接神经网络、超采样编解码网络基函数预测法、传统直接法
+45,凝聚与局部基,2026,"Tan, Li & Guo",Convergence and error analysis of problem-independent machine learning (PIML) with linear completeness,arXiv 预印本,https://arxiv.org/abs/2611.32293,监督式内部形函数预测法、最小势能形函数学习法、凝聚刚度矩阵直接学习法、力学对称等变网络法
+46,凝聚与局部基,2026,L. Liu 等,Physically Constrained Problem-Independent Machine Learning (PIML) for Joint Prediction of Condensed Stiffness and Compliance Sensitivities in Topology Optimization,Preprints.org v1，未审,https://www.preprints.org/manuscript/202611.2091,
+47,凝聚与局部基,2026,"Y. Wang, Kong & Lin",Multiscale LegONet: Learning Coefficient-Dependent Local Spaces for Composable Multiscale Finite Elements with Localized Error Bounds,arXiv 预印本,https://arxiv.org/abs/2611.13515,
+48,凝聚与局部基,2026,J. Huang 等,Learning Local Solution Maps for Nonlinear Finite Element Static Condensation,arXiv 预印本,https://arxiv.org/abs/2612.21304,
+49,综述,2026,"Meng, Zhao & Heinlein",An overview of machine learning-enhanced iterative methods for systems of linear and nonlinear equations,arXiv 预印本,https://arxiv.org/abs/2610.07211,
+50,补充理论,2025,,"X. Zhang, L. Jiang. Convolutional neural network based reduced order modeling for multiscale problems. Journal of Computational Physics, 524, 113710, 2025.",期刊,https://doi.org/10.1016/j.jcp.2024.113710,神经网络降阶基与伽辽金投影法
+51,补充理论,2019,,"Y. Fan et al. A multiscale neural network based on hierarchical matrices. Multiscale Modeling & Simulation, 17(4), 2019.",期刊,https://doi.org/10.1137/18M1203602,层次低秩逆矩阵网络法
+52,补充理论,2016,,"K. Smetana, A. T. Patera. Optimal local approximation spaces for component-based static condensation procedures. SIAM Journal on Scientific Computing, 38(5), 2016.",期刊,https://doi.org/10.1137/15M1009603,界面特征模态与空间富集法
+53,补充理论,2024,,"R. Patel, C. Safta, R. E. Jones. Equivariant graph convolutional neural networks for the representation of homogenized anisotropic microstructural mechanical response. Computer Methods in Applied Mechanics and Engineering, 432, 117334, 2024.",期刊,https://doi.org/10.1016/j.cma.2024.117334,力学对称等变网络法
+54,补充理论,1933,,"G. Schulz. Iterative Berechnung der reziproken Matrix. Zeitschrift für Angewandte Mathematik und Mechanik, 13, 57–59, 1933.",期刊,https://doi.org/10.1002/zamm.19330130111,牛顿舒尔茨展开网络求逆法
+55,补充理论,2021,,"V. Monga, Y. Li, Y. C. Eldar. Algorithm unrolling: Interpretable, efficient deep learning for signal and image processing. IEEE Signal Processing Magazine, 38(2), 2021.",期刊,https://doi.org/10.1109/MSP.2020.3016905,牛顿舒尔茨展开网络求逆法
+56,补充理论,2012,,"D. Amsallem, M. J. Zahr, C. Farhat. Nonlinear model order reduction based on local reduced-order bases. International Journal for Numerical Methods in Engineering, 92, 2012.",期刊,https://doi.org/10.1002/nme.4371,本征正交分解与局部自适应基法
+57,直接分解,2008,Volkov & Demmel,"LU, QR and Cholesky Factorizations using Vector Capabilities of GPUs",LAPACK Working Note 202,https://www.netlib.org/lapack/lawnspdf/lawn202.pdf,带主元上下三角分解法、平方根分解求逆法、传统直接法
+58,三对角矩阵,2005,C. M. da Fonseca,On the Eigenvalues of Some Tridiagonal Matrices,Coimbra preprint 05-16,https://www.mat.uc.pt/preprints/ps/p0516.pdf,半可分逆矩阵增量学习法、解析前后缀累加法
+59,局部降阶,2012,Washabaugh 等,Nonlinear Model Reduction for CFD Problems Using Local Reduced Order Bases,会议,https://mjzahr.github.io/content/papers/washabaugh2012nonlinear.pdf,本征正交分解与局部自适应基法

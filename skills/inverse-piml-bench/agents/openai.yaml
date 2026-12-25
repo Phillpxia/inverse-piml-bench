@@ -1,0 +1,4 @@
+interface:
+  display_name: "矩阵求逆与力学学习实验"
+  short_description: "逐个核对算法与权重，运行五类百例配对试验并更新中文报告"
+  default_prompt: "用 $inverse-piml-bench 核验我提出的新方法，运行适用的五类实验并追加到现有报告。"
